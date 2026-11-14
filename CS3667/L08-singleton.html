@@ -389,7 +389,7 @@
 						<ul>
 							<li>Fix number three: Only pay the synchronization cost during the narrow window where the object might not exist yet, and skip it entirely afterward.</li>
 							<li>Line 14: The outer if is the fast path. Once uniqueInstance is set, every future call short-circuits past the synchronized block entirely — zero lock overhead, after the first successful construction.</li>
-							<li>Line 16: The inner if, inside the synchronized block, is the double-check that givese.</li>
+							<li>Line 16: The inner if, inside the synchronized block, is the double-check tgives us thread safety.</li>
 							<li>If two threads both pass the outer check before either one has constructed the object, only one of them will actually get the lock first.</li>
 							<li>That thread does the inner check, sees null, and constructs.</li>
 							<li>The second thread then enters the block, does its own inner check, sees the object is no longer null, and skips construction entirely.</li>
@@ -434,7 +434,7 @@
 						<ul>
 							<li>None of these fixes are "the best" in some absolute sense.</li>
 							<li>They each need to be evaluated against the specific object being protected.</li>
-							<li>It is an engineering judgement; the righr fix depends on two questions.</li>
+							<li>It is an engineering judgement; the right fix depends on two questions.</li>
 							<li>How expensive is construction?</li>
 							<li>How often is getInstance() called?</li>
 							<li>An object that's cheap to build and always needed → eager.</li>
