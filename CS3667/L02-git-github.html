@@ -65,23 +65,6 @@
 					<div id="snapshots-caption" class="sr-only">Git's Secret Sauce: The Power of Snapshots. Snapshots Over Deltas. Git captures the state of the entire project rather than just tracking file differences. The Data 'Blob'. Project code is bundled with metadata into a single unit known as a blob. The 40-Character Unique Key. Every snapshot is checksummed into a 40-hex character SHA-1 hash. Built-in Integrity. If even a single bit changes, the hash deviates, making any corruption noticeable. Content-Addressable Database. The SHA-1 hash acts as the unique database key for retrieving specific snapshots. Permanent Storage. These snapshots are stored permanently in the .git directory after every commit.</div>
 				</section>
 
-				<section class="left">
-					<aside class="notes">
-						<ul>
-							<li>Use https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository if needed.</li>
-							<li>After activity, run through steps on course VM to demonstrate to students.</li>
-							<li>Solution is in /Users/michellemelton/development/cs3667/cs3667-materials/git-github/active-learning/git-lab-1</li>
-						</ul>
-					</aside>
-					<h3><i class="fa-solid fa-pencil"></i> Initialization (10 mins)</h3>
-					<ul>
-						<li>Connect to the course VM via VS Code SSH.</li>
-						<li>Open the terminal and navigate to your workspace using <code>cd</code>.</li>
-						<li>Create a new directory <code>mkdir git-lab-1</code> and enter it.</li>
-						<li>Initialize a new Git repository <code>git init</code>.</li>
-						<li>Run <code>ls -a</code> to see the hidden .git directory (this is the repository where Git will store all your snapshots and metadata).</li>
-					</ul>
-				</section>
 
 				<section class="left">
 					<aside class="notes">
@@ -128,13 +111,28 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Tell students to continue working in the git-lab-1 directory on the course VM.</li>
 							<li>Use https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository if needed.</li>
+							<li>After activity, run through steps on course VM to demonstrate to students.</li>
+						</ul>
+					</aside>
+					<h3><i class="fa-solid fa-pencil"></i> Git - Part 1 (5 mins)</h3>
+					<ul>
+						<li>Connect to the course VM via VS Code SSH.</li>
+						<li>Open the terminal and navigate to your workspace using <code>cd</code>.</li>
+						<li>Create a new directory <code>mkdir git-lab-1</code> and enter it.</li>
+						<li>Initialize a new Git repository <code>git init</code>.</li>
+						<li>Run <code>ls -a</code> to see the hidden .git directory (this is the repository where Git will store all your snapshots and metadata).</li>
+					</ul>
+				</section>
+
+				<section class="left">
+					<aside class="notes">
+						<ul>
 							<li>Recreate User.java on course VM with git repo so students can see working example after activity.</li>
 							<li>Solution is in /Users/michellemelton/development/cs3667/cs3667-materials/git-github/active-learning/git-lab-1</li>
 						</ul>
 					</aside>
-					<h3><i class="fa-solid fa-pencil"></i> The Commit Cycle (15 mins)</h3>
+					<h3><i class="fa-solid fa-pencil"></i> Git - Part 2 (10 mins)</h3>
 					<ul>
 						<li>Create User.java with a private fields for firstName and lastName and getter and setter methods.</li>
 						<li>Run <code>git status</code> to see it untracked.</li>
