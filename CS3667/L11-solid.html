@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+		<title>CS3667 - Lecture 11 - SOLID Principles</title>
+
+		<link rel="stylesheet" href="../reveal-js/dist/reset.css">
+		<link rel="stylesheet" href="../reveal-js/dist/reveal.css">
+		<link rel="stylesheet" href="../reveal-js/dist/theme/black.css">
+		<link rel="stylesheet" href="../layouts/common.css">
+		<link rel="stylesheet" href="../reveal-js/dist/plugin/highlight/monokai.css">
+		<link rel="stylesheet" href="custom.css" />
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+	</head>
+	<body>
+		<div class="reveal">
+			<div class="slides">
+				<div class="header left">
+					CS3667: Software Engineering
+				</div>
+				<div class="header right no-title">
+					<em>SOLID Principles</em>
+				</div>
+
+				<section data-state="title-slide">
+					<h1 class="r-fit-text">CS3667: Software Engineering</h1>
+					<h2 class="r-fit-text">SOLID Principles</h2>
+				</section>
+
+				<section class="left">
+					<aside class="notes">
+						<ul>
+							<li>Today is a short introduction.</li>
+							<li>You will not be tested on this, but you will hear these five words in internships and interviews.</li>
+							<li>You have already used four of the five ideas.</li>
+							<li>Every pattern we learned this semester works because of one of these principles.</li>
+						</ul>
+					</aside>
+					<h3>Why Our Patterns Work</h3>
+					<ul>
+						<li class="fragment"><code>S</code>ingle Responsibility</li>
+						<li class="fragment"><code>O</code>pen/Closed</li>
+						<li class="fragment"><code>L</code>iskov Substitution</li>
+						<li class="fragment"><code>I</code>nterface Segregation</li>
+						<li class="fragment"><code>D</code>ependency Inversion</li>
+					</ul>
+				</section>
+
+				<section class="left">
+					<aside class="notes">
+						<ul>
+							<li>The waitress never learned to flip a burger.</li>
+							<li>If she did, every new menu item would mean rewriting the waitress.</li>
+							<li>When the menu changes, the cook changes and the waitress does not.</li>
+						</ul>
+					</aside>
+					<h3><code>S</code>ingle Responsibility</h3>
+					<ul>
+						<li class="fragment">A class should have <em>one reason to change</em></li>
+						<li class="fragment">Command Pattern from the Objectville Diner</li>
+						<li class="fragment">The invoker only asks; the receiver does the work</li>
+					</ul>
+					<pre class="java fragment">
+						<code data-trim data-id="code" data-line-numbers>
+							// The waitress only knows the Order interface
+							public void takeOrder(Order order) {
+								this.order = order;
+							}
+
+							public void placeOrder() {
+								order.orderUp();
+							}
+						</code>
+					</pre>
+				</section>
+
+				<section class="left">
+					<aside class="notes">
+						<ul>
+							<li>When you added a new render behavior to StreamNet, did you open up MediaPlayer and edit it?</li>
+							<li>No. You wrote a new class and plugged it in. That is Open/Closed.</li>
+							<li>The working code stays closed, so you cannot break it, and the system is still open to new features.</li>
+							<li>You will also see this idea in Observer, where a new listener is just a new class that subscribes.</li>
+							<li>And in Command, where a new action is just a new command object.</li>
+						</ul>
+					</aside>
+					<h3><code>O</code>pen/Closed</h3>
+					<ul>
+						<li class="fragment">Classes should be <em>open for extension</em> and <em>closed for modification</em></li>
+						<li class="fragment">Strategy Pattern from the StreamNet render behavior</li>
+						<li class="fragment">Add new behavior by adding new code, not by editing working code</li>
+					</ul>
+					<pre class="java fragment">
+						<code data-trim data-id="code" data-line-numbers>
+							public interface VideoRenderBehavior {
+								void render();
+							}
+						</code>
+					</pre>
+				</section>
+
+				<section class="left">
+					<aside class="notes">
+						<ul>
+							<li>The remote control had empty slots.</li>
+							<li>Instead of leaving them null, we filled them with NoCommand.</li>
+							<li>The remote can press any slot without checking what is inside.</li>
+							<li>That is Liskov Substitution: any Command can stand in for any other without surprises.</li>
+						</ul>
+					</aside>
+					<h3><code>L</code>iskov Substitution</h3>
+					<ul>
+						<li class="fragment">A subclass must work <em>anywhere its parent type is expected</em></li>
+						<li class="fragment">Null Object from the Remote Control</li>
+						<li class="fragment">Callers should never need to check "which kind is this?"</li>
+					</ul>
+					<pre class="java fragment">
+						<code data-trim data-id="code" data-line-numbers>
+							// Safe: NoCommand can sit in any Command slot
+							public class NoCommand implements Command {
+								@Override
+								public void execute() { // intentionally does nothing }
+							}
+						</code>
+					</pre>
+				</section>
+
+				<section class="left">
+					<aside class="notes">
+						<ul>
+							<li>This is the one principle we did not need a pattern for this semester.</li>
+							<li>If an interface is so big that some classes fill in methods with empty bodies, the interface is asking too much.</li>
+							<li>Split it up so each class only promises what it can really do.</li>
+						</ul>
+					</aside>
+					<h3><code>I</code>nterface Segregation</h3>
+					<ul>
+						<li class="fragment">Do not force a class to implement methods it <em>does not use</em></li>
+						<li class="fragment">Prefer several small interfaces over one large one</li>
+						<li class="fragment">Fix: Split it into <code>Playable</code> and <code>Subtitled</code>
+							<pre class="java">
+							<code data-trim data-id="code" data-line-numbers>
+								// Too big: an audio track has no subtitles
+								public interface Media {
+									void play();
+									String getSubtitles();
+								}
+							</code>
+						</pre>
+						</li>
+					</ul>
+					
+				</section>
+
+				<section class="left">
+					<aside class="notes">
+						<ul>
+							<li>NowPlaying talks to a list of Observers.</li>
+							<li>It has no idea whether a screen, a log, or a stats counter is listening.</li>
+							<li>When high level code depends on an interface, you can swap the pieces underneath without touching it.</li>
+						</ul>
+					</aside>
+					<h3><code>D</code>ependency Inversion</h3>
+					<ul class="dense-slide">
+						<li class="fragment">High level code should <em>depend on abstractions</em>, not concrete classes</li>
+						<li class="fragment">Observer in the StreamNet <code>NowPlaying</code> feature</li>
+						<li class="fragment">A specific display class is never named</li>
+					</ul>
+					<pre class="java fragment">
+						<code data-trim data-id="code" data-line-numbers>
+							public class NowPlaying {
+								private final List&lt;Observer&gt; observers = new ArrayList&lt;&gt;();
+
+								public void trackChanged(Media next) {
+									for (Observer observer : observers) {
+										observer.update(next);
+									}
+								}
+							}
+						</code>
+					</pre>
+				</section>
+
+				<section class="left">
+					<aside class="notes">
+						<ul>
+							<li>The left column shows the clearest match.</li>
+							<li>The right column shows other patterns where the principle also applies.</li>
+							<li>Notice that a pattern can show more than one principle, and a principle can show up in more than one pattern.</li>
+							<li>A pattern is a proven solution you can copy</li>
+							<li>A principle is the reason the solution works</li>
+							<li>Principles help you decide when a pattern is the right tool</li>
+						</ul>
+					</aside>
+					<h3>Putting It All Together</h3>
+					<table class="dense-slide">
+						<thead>
+							<th scope="col">Principle</th>
+							<th scope="col">Pattern</th>
+							<th scope="col">Others that Apply</th>
+						</thead>
+						<tbody>
+							<tr class="fragment">
+								<td><em>Single Responsibility</em></td>
+								<td>Command</td>
+								<td>None this term</td>
+							</tr>
+							<tr class="fragment">
+								<td><em>Open/Closed</em></td>
+								<td>Strategy</td>
+								<td>Observer, Command</td>
+							</tr>
+							<tr class="fragment">
+								<td><em>Liskov Substitution</em></td>
+								<td>Null Object</td>
+								<td>None this term</td>
+							</tr>
+							<tr class="fragment">
+								<td><em>Interface Segregation</em></td>
+								<td>None this term</td>
+								<td>None this term</td>
+							</tr>
+							<tr class="fragment">
+								<td><em>Dependency Inversion</em></td>
+								<td>Observer</td>
+								<td>Strategy, Command</td>
+							</tr>
+						
+						</tbody>
+					</table>
+				</section>
+
+				<section class="left">
+					<aside class="notes">
+						<ul>
+							<li>Each snippet has a problem that one of our patterns fixes.</li>
+							<li>Name the pattern, then name the principle.</li>
+							<li>Some snippets have more than one good answer, and that is fine. Just be ready to explain your choice.</li>
+							<li>Solution in /Users/michellemelton/development/cs3667/cs3667-materials/solid/active-learning</li>
+						</ul>
+					</aside>
+					<h3><i class="fa-solid fa-pencil"></i> Principle Spotting (15 minutes)</h3>
+					<ul>
+						<li>Clone the solid-active-learning repository</li>
+						<li>Work in pairs</li>
+						<li>For each snippet, fill in the blank comment</li>
+						<li>Identify the pattern, the principle, and why</li>
+					</ul>
+				</section>
+
+			</div>
+		</div>
+
+		<script src="../reveal-js/dist/reveal.js"></script>
+		<script src="../reveal-js/dist/plugin/math.js"></script>
+		<script src="../reveal-js/dist/plugin/notes.js"></script>
+		<script src="../reveal-js/dist/plugin/markdown.js"></script>
+		<script src="../reveal-js/dist/plugin/highlight.js"></script>
+		<script>
+			Reveal.initialize({
+				hash: true,
+				slideNumber: true,
+				transition: 'slide',
+				plugins: [ RevealMarkdown, RevealHighlight, RevealNotes, RevealMath.KaTeX ],
+				showNotes: false,
+				pdfSeparateFragments: false
+			});
+		</script>
+	</body>
+</html>
