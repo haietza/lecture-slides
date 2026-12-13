@@ -572,13 +572,13 @@
 							<li>Solution in /Users/michellemelton/development/cs3667/cs3667-materials/uml/active-learning/ATM-bce.md (CMMD-SHFT-V to open in VS Code or view on GitHub.com repo)</li>
 						</ul>
 					</aside>
-					<h3><i class="fa-solid fa-pencil"></i> BCE Identification (5 minutes)</h3>
+					<h3><i class="fa-solid fa-pencil"></i> BCE Identification (10 minutes)</h3>
 					<ul class="dense-slide-extra">
 						<li>Extract every noun you can from the description (aim for 12).</li>
 						<li>For each, classify it as (B)oundary, (C)ontrol, (E)ntity, or (N)ot a class.</li>
 						<li>Identify one Control class that is implied but not explicitly stated.</li>
 					</ul>
-					<blockquote>A bank offers ATM services to its customers. Customers insert a debit card and enter a PIN on the screen to authenticate. After successful authentication, customers can withdraw cash, deposit funds, transfer money between accounts, or check a balance. The ATM machine includes a card reader, a cash dispenser, a deposit slot, a printer for receipts, and a camera for security. All transactions are verified with the bank's authorization service. Unrecognized cards are rejected. A logger records all transaction events.</blockquote>
+					<blockquote>A bank offers ATM services to its customers. Customers insert a debit card and enter a PIN on the screen to authenticate. After successful authentication, customers can withdraw cash, deposit funds, transfer money between accounts, or check a balance. The ATM machine includes a card reader, a cash dispenser, a deposit slot, a printer for receipts, and a camera for security. All transactions are verified with the bank's authorization service. Unrecognized cards are rejected. A log entry is recorded for all transaction events.</blockquote>
 				</section>
 
 				<section 
@@ -656,21 +656,16 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>We identified currentBalance and dailyWithdrawalLimit as attributes of Account.</li>
-							<li>Add 1–2 reasonable attributes to Customer and ATM on your own.</li>
+							<li>We identified balance and dailyWithdrawalLimit as attributes of Account.</li>
+							<li>Add 1–2 reasonable attributes to Receipt and LogEntry on your own.</li>
 							<li>Add one realistic method per class; think about what behavior each object owns.</li>
-							<li>Answer key: /Users/michellemelton/development/cs3667/cs3667-materials/uml/active-learning/ATM-class.png</li>
-							<li>One customer has many accounts.</li>
-							<li>It is a directed association. Account holds a reference to Customer (an owner field, for example).</li>
-							<li>ATM uses Account (dependency) but does not own it.</li>
-							<li>ATM uses Account temporarily, for example as a method parameter or local variable.</li>
-							<li>This example is just a start of exploring design decisions. We would also have to think about how the ATM would validate the customer PIN, etc.</li>
+							<li>Answer key: /Users/michellemelton/development/cs3667/cs3667-materials/uml/active-learning/ATM-class.md</li>
 						</ul>
 					</aside>
 					<h3><i class="fa-solid fa-pencil"></i> Class Diagram (10 minutes)</h3>
 					<ul>
 						<li>Use the objects identified in the BCE activity to build a class diagram.</li>
-						<li>Include all 3 classes: Customer, ATM, Account.</li>
+						<li>Include all 3 classes: Account, Receipt, LogEntry.</li>
 						<li>Complete name, 1-2 fields, and 1 method for each.</li>
 						<li>Draw association lines between classes where appropriate.</li>
 					</ul>

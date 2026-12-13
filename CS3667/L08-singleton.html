@@ -267,6 +267,7 @@
 							<li>Despite implementing the classic Singleton correctly, ChocolateBoiler's fill() method somehow ran while a batch was already boiling.</li>
 							<li>How is that possible if getInstance() always returns the same object?</li>
 							<li>They'd just added multithreading optimizations to the boiler controller.</li>
+							<li>A thread is an independent path of execution inside a program, and Java lets several threads run at the same time so an application can do multiple tasks at once.
 							<li>Thread 1 enters getInstance(). It evaluates uniqueInstance == null as true, since nothing has been constructed yet.</li>
 							<li>Right at that moment, the scheduler pauses Thread 1, hands control to Thread 2.</li>
 							<li>Thread 2 now runs the exact same check. uniqueInstance is still null, because Thread 1 never got far enough to assign anything.</li>
