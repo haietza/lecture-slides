@@ -30,11 +30,6 @@
 				</section>
 
 				<section class="left">
-					<aside class="notes">
-						<ul>
-							<li>Abstraction is exactly like using a refrigerator: you just open the door and get food, without needing to know the thermodynamics of the compressor.</li>
-						</ul>
-					</aside>
 					<h3>Abstraction</h3>
 					<ul>
 						<li class="fragment">Simplifying complexity by <em>focusing on what matters</em> and <em>hiding what doesn’t</em>.</li>
@@ -45,11 +40,11 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Abstraction is a concept that sits at the very heart of computer science.</li>
-							<li>Why do we need it? Because human working memory is limited. Abstraction reduces cognitive load, makes code reusable, and enables massive systems to be built safely.</li>
-							<li>Think about the java.util package. You use ArrayList without worrying about how the underlying array resizes itself (data abstraction).</li>
+							<li>Abstraction is a concept that sits at the heart of computer science.</li>
+							<li>It reduces cognitive load, makes code reusable, and enables massive systems to be built safely.</li>
+							<li>You use ArrayList without worrying about how the underlying array resizes itself (data abstraction).</li>
 							<li>You interact with an interface, not the complex implementation.</li>
-							<li>You use control structures (loops, functions) without worrying about how they are implemented (control abstraction).</li>
+							<li>You use control structures (loops, methods) without worrying about how they are implemented (control abstraction).</li>
 						</ul>
 					</aside>
 					<!-- Clicking this image opens it in a fullscreen overlay -->
@@ -57,7 +52,7 @@
 						src="imgs/abstraction.jpg" data-preview-image 
 						alt="Graphic showing abstraction layers in computing"
 						aria-describedby="abstraction-caption">
-					<div id="abstraction-caption" class="sr-only">Abstraction: The Art of Hiding Complexity. Simplifying complexity by focusing on what matters and hiding what doesn’t. Functions and Classes (Hides complex implementation behind a clean interface). Programming Languages (Hides raw machine code). Operating Systems (Hides hardware behind files and processes) Hardware (Hides raw electrical details). The Refrigerator analogy: You know how to use a refrigerator without understanding cooland cycles or compressors. Your code should offer the same courtesy to other developers.</div>
+					<div id="abstraction-caption" class="sr-only">Abstraction: The Art of Hiding Complexity. Simplifying complexity by focusing on what matters and hiding what doesn’t. Methods and Classes (Hides complex implementation behind a clean interface). Programming Languages (Hides raw machine code). Operating Systems (Hides hardware behind files and processes) Hardware (Hides raw electrical details). The Refrigerator analogy: You know how to use a refrigerator without understanding cooland cycles or compressors. Your code should offer the same courtesy to other developers.</div>
 				</section>
 
 				<section class="left">
@@ -77,31 +72,25 @@
 				</section>
 
 				<section class="left">
-					<aside class="notes">
-						<ul>
-							<li>Polymorphism means 'many forms'. It is about flexibility.</li>
-							<li>In Java, subtype polymorphism is the most common.</li>
-							<li>Imagine a foo() function. A Dog class and a Cat class can both implement it.</li>
-							<li>You can call a.foo() without knowing the exact animal.</li>
-							<li>Java handles this via 'dynamic dispatch', meaning it does a lookup at runtime to see what the object actually is before calling the method.</li>
-						</ul>
-					</aside>
 					<h3>Polymorphism</h3>
 					<ul>
-						<li class="fragment">A <em>single</em> interface, function, or operation working with <em>different types of data</em>.</li>
-						<li class="fragment">Subtype Polymorphism (OOP): A <em>parent</em> class reference pointing to a <em>child</em> class object.</li>
-						<li class="fragment">Dynamic Dispatch: In Java, instance method calls look at the <em>runtime</em> object to decide <em>which method to execute</em>.</li>
-						<pre class="fragment java">
-							<code data-trim>
-								Animal a = new Dog();
-								a.foo(); // Dog's foo() method called, not Animal's
-							</code>
-							</pre>
-						</li>
+						<li class="fragment">Polymorphism means <em>many forms</em>.</li>
+						<li class="fragment">A <em>single</em> interface, method, or operation working with <em>different types of data</em>.</li>
+						<li class="fragment">In Java, <em>subtype</em> polymorphism is the most common.</li>
+						<li class="fragment">A <em>parent</em> class reference pointing to a <em>child</em> class object.</li>
 					</ul>
 				</section>
 
 				<section class="left">
+					<aside class="notes">
+						<ul>
+							<li>Imagine a foo() method. A Dog class and a Cat class can both implement it.</li>
+							<li>You can call a.foo() without knowing the exact animal.</li>
+							<li>Java handles this via 'dynamic dispatch'; it does a lookup at runtime to see what the object actually is before calling the method.</li>
+							<li>Question for the class: Can static methods be dynamically dispatched?</li>
+							<li>No. Static methods belong to the class, not the instance, so the compiler figures out which method to call before the code even runs (compile-time).</li>
+						</ul>
+					</aside>
 					<!-- Clicking this image opens it in a fullscreen overlay -->
 					<img 
 						src="imgs/dynamic-dispatch.jpg" data-preview-image 
@@ -114,22 +103,17 @@
 					<aside class="notes">
 						<ul>
 							<li>There are two other major types of polymorphism.</li>
-							<li>Parametric polymorphism is what you know as Generics.</li>
 							<li>When you use List&lt;T&gt;, the code doesn't care if T is a String or a Custom Object.</li>
-							<li>Ad Hoc polymorphism is simply method overloading; same method name, different signatures.</li>
-							<li>Consider the question on the slide: Can static methods be dynamically dispatched?</li>
-							<li>The answer is no. Static methods belong to the class, not the instance, so the compiler figures out which method to call before the code even runs (compile-time).</li>
 						</ul>
 					</aside>
 					<h3>Expanded Polymorphism</h3>
 					<ul>
-						<li class="fragment">Parametric Polymorphism: Functions or data structures that work with <em>any type</em>.
+						<li class="fragment">Parametric Polymorphism: Methods or data structures that work with <em>any type</em>.
 							<ul>
 								<li class="fragment">Example: Generics like <code>List&lt;T&gt;</code> in Java</li>
 							</ul>
 						</li>
-						<li class="fragment">Ad Hoc Polymorphism: Multiple functions share the <em>same name</em> but <em>differ in parameters</em> (function overloading).</li>
-						<li class="fragment">Can Java static methods be dynamically dispatched?</li>
+						<li class="fragment">Ad Hoc Polymorphism: Multiple methods share the <em>same name</em> but <em>differ in parameters</em> (method overloading).</li>
 					</ul>
 				</section>
 
@@ -141,8 +125,10 @@
 						</ul>
 					</aside>
 					<h3><i class="fa-solid fa-pencil"></i> Polymorphism (20 mins)</h3>
-					<ul>
-						<li>In your polymorphism directory, create a class MathUtils.</li>
+					<ul class="dense-slide">
+						<li>Connect to the cs3667 remote VM.</li>
+						<li>Create a new directory using <code>mkdir polymorphism</code>.</li>
+						<li>Inside, create a class MathUtils.</li>
 						<li>Implement Ad Hoc polymorphism by overloading an add() method to handle two <code>int</code>s, three <code>int</code>s, and two <code>double</code>s.</li>
 						<li>Next, implement Parametric polymorphism by writing a generic method printArray(<code>T[] array</code>) that prints any array type.</li>
 					</ul>
@@ -152,7 +138,8 @@
 					<aside class="notes">
 						<ul>
 							<li>For encapsulation in OOP, we bundle data and methods together into a class.</li>
-							<li>But encapsulation is often conflated with information hiding. Information hiding is strictly about access control.</li>
+							<li>But encapsulation is often confused with information hiding.</li>
+							<li>Information hiding is strictly about access control.</li>
 						</ul>
 					</aside>
 					<h3>Encapsulation & Information Hiding</h3>
@@ -166,67 +153,78 @@
 					<aside class="notes">
 						<ul>
 							<li>When I make a variable private, I am ensuring no other class can change it unexpectedly.</li>
-							<li>Think about a Point class with private x and y. Can a distance(Point p2) method inside the Point class directly access p2.x?</li>
-							<li>Yes! Because private means private to the class definition, not the specific object instance. (Make sure students understand class, not just object).</li>
+							<li>I use getters and setters for other classes to access that data.</li>
 						</ul>
 					</aside>
-					<h3>Encapsulation & Information Hiding</h3>
+					<h3>Information Hiding: Access Modifiers</h3>
 					<ul>
-						<li>Access Modifiers:
-							<ul>
-								<li class="fragment"><code>private</code>: Only elements in the same <em>class</em> have access.</li>
-								<li class="fragment"><code>protected</code>: Same <em>class</em>, <em>subclasses</em>, and <em>package</em> access.</li>
-								<li class="fragment"><code>package</code> (default): Any class in the same <em>package</em> has access.</li>
-								<li class="fragment"><code>public</code>: Accessible by any class.</li>
-							</ul>
-						</li>
+						<li class="fragment"><code>private</code>: Only elements in the same <em>class</em> have access.</li>
+						<li class="fragment"><code>protected</code>: Same <em>class</em>, <em>subclasses</em>, and <em>package</em> access.</li>
+						<li class="fragment"><code>package</code> (default): Any class in the same <em>package</em> has access.</li>
+						<li class="fragment"><code>public</code>: Accessible by any class.</li>
 					</ul>
 				</section>
 
 				<section class="left">
-					<!-- Clicking this image opens it in a fullscreen overlay -->
-					<img 
-						src="imgs/encapsulation-info-hiding.jpg" data-preview-image 
-						alt="Graphic showing encapsulation and information hiding in Java"
-						aria-describedby="encapsulation-info-hiding-caption">
-					<div id="encapsulation-info-hiding-caption" class="sr-only">Protecting System Integrity. Encapsulation: They Suntactic Unit (Java Class). Information Hiding: Restricing Access. Access Modifier Legend. private: Inside the vault only (Same class). package (default): BZuilding security pass (Same package). protected: Building security + family members (Same package + subclasses).</div>
+					<aside class="notes">
+						<ul>
+							<li>Think about a Point class with private x and y.</li>
+							<li>Can the distance method inside the Point class directly access p2.x?</li>
+							<li>Yes! Because private means private to the <strong>class</strong> definition, not the specific <strong>object</strong> instance.</li>
+						</ul>
+					</aside>
+					<h3>Information Hiding: Access Modifiers</h3>
+					<pre class="java">
+						<code class="language-java" data-line-numbers data-trim>
+						public class Point {
+							private int x;
+							private int y;
+
+							public int distance(Point p2) {
+								return Math.abs(p2.x - x);
+							}
+						}
+						</code>
+					</pre>
 				</section>
 
 				<section class="left" data-auto-animate>
 					<aside class="notes">
 						<ul>
 							<li>As systems grow, we need higher-level organizational structures.</li>
-							<li>Packages map directly to your file system directories.</li>
 						</ul>
 					</aside>
-					<h3>Packages, Interfaces, & Abstract Classes</h3>
+					<h3>Packages</h3>
 					<ul>
 						<li class="fragment">Packages: Organizational structures grouping <em>related classes</em> (e.g., <code>java.util</code>).</li>
 						<li class="fragment">Package names connect to <em>project directory</em> names.</li>
-						<li class="fragment">This code would be stored in the directory path <code>com/university/zoo</code>.</li>
+						<li class="fragment">This code would be stored in the directory path <code>com/university/zoo</code>.
+							<pre class="java">
+								<code data-trim>
+								package com.university.zoo;
+								</code>
+							</pre>
+						</li>
 					</ul>
-					<pre class="java fragment">
-							<code data-trim>
-							package com.university.zoo;
-							</code>
-						</pre>
 				</section>
 
 				<section class="left" data-auto-animate>
 					<aside class="notes">
 						<ul>
-							<li>Interfaces act as strict contracts. If your class signs the contract, it must provide the behavior.</li>
-							<li>Abstract classes are similar but more powerful for creating deep hierarchies, like Animal to Dog to a concrete Poodle.</li>
-							<li>You can instantiate a specific object into a broader reference: Animal gigisDog = new Poodle("Rosie");</li>
+							<li>Abstract classes are similar, but more powerful for creating deep hierarchies, like Animal to Dog to a concrete Poodle.</li>
+							<li>You can instantiate a specific object (Poodle) into a broader reference (Animal).</li>
 						</ul>
 					</aside>
-					<h3>Packages, Interfaces, & Abstract Classes</h3>
+					<h3>Interfaces & Abstract Classes</h3>
 					<ul>
-						<li class="fragment">Interfaces: A <em>behavior contract</em>; any class implementing an interface is contractually obligated to <em>implement its methods</em>.</li>
-						<li class="fragment">Abstract Classes vs Interfaces: Abstract classes can define instance <em>fields</em> and implement <em>methods</em>.
-							<ul>
-								<li class="fragment">They act as higher-level abstractions in hierarchies (e.g., Animal < Dog < Poodle).</li>
-							</ul>
+						<li class="fragment">An interface is a <em>behavior contract</em>. Any class implementing an interface is contractually obligated to <em>implement its methods</em>.</li>
+						<li class="fragment">Abstract classes differ in that they can <em>define instance fields</em> and <em>implement methods</em>.
+						<li class="fragment">They act as higher-level abstractions in hierarchies (e.g., Animal < Dog < Poodle).
+							<pre class="java">
+								<code class="language-java" data-trim>
+									Animal gigisDog = new Poodle("Rosie");
+								</code>
+							</pre>
 						</li>
 					</ul>
 				</section>
@@ -239,7 +237,8 @@
 						</ul>
 					</aside>
 					<h3><i class="fa-solid fa-pencil"></i> Packages, Interfaces, & Abstract Classes (15 mins)</h3>
-					<ul>
+					<ul class="dense-slide">
+						<li>Connect to the cs3667 remote VM.</li>
 						<li>Create a new directory using <code>mkdir packages</code>.</li>
 						<li>Create a new directory inside called pets.</li>
 						<li>Create a package <code>pets</code>.</li>
@@ -252,9 +251,9 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>In enterprise software engineering, you will frequently find yourself SSH'd into a remote Linux server to debug an issue, check logs, or patch a configuration file.</li>
-							<li>You won't have a graphical user interface. This is where Vim comes in.</li>
-							<li>Vim is a 'modal' text editor. This is the biggest hurdle for beginners: you aren't always typing!</li>
+							<li>In enterprise software engineering, you will often find yourself SSH'd into a remote Linux server (debug an issue, check logs, etc.).</li>
+							<li>You won't have a graphical user interface. You will use a 'modal' text editor, like Vim.</li>
+							<li>The biggest hurdle for beginners is that you aren't always typing!</li>
 							<li>By default, you are in 'Normal' mode, where every keystroke is a command to navigate or manipulate text.</li>
 							<li>To actually type Java code, you press i to enter 'Insert' mode. When you are done typing, you must press Escape to get back to Normal mode.</li>
 							<li>This separation of typing and manipulating makes Vim incredibly fast once you build the muscle memory.</li>
@@ -285,9 +284,10 @@
 						</ul>
 					</aside>
 					<h3><i class="fa-solid fa-pencil"></i> Vim - Part 1 (10 mins)</h3>
-					<ul>
+					<ul class="dense-slide">
 						<li>Connect to the cs3667 remote VM.</li>
-						<li>Open a new file by typing <code>vim StudentRecord.java</code>.</li>
+						<li>Create a new directory using <code>mkdir vim</code>.</li>
+						<li>Inside, open a new file by typing <code>vim StudentRecord.java</code>.</li>
 						<li>Press <code>i</code> to enter Insert mode. Type out a basic Java class with a public static void main(<code>String[] arg</code>) method that prints "Hello Vim".</li>
 						<li>Press <code>Esc</code> to return to Normal mode.</li>
 						<li>Save your progress without quitting by typing <code>:w</code> and pressing Enter.</li>
@@ -298,11 +298,12 @@
 					<aside class="notes">
 						<ul>
 							<li>Use https://web.stanford.edu/class/cs110/summer-2021/handouts/vim-cheat-sheet/ if needed.</li>
-							<li>Solution in /Users/michellemelton/c3667-materials/core-cs-review/active-learning/vim</li>
+							<li>Solution in /Users/michellemelton/development/cs3667/c3667-materials/core-cs-review/active-learning/vim</li>
 						</ul>
 					</aside>
 					<h3><i class="fa-solid fa-pencil"></i> Vim - Part 2 (5 mins)</h3>
 					<ul>
+						<li>Reopen the file with <code>vim StudentRecord.java</code>.</li>
 						<li>Deliberately make a mistake: Press <code>dd</code> to delete your print statement line.</li>
 						<li>Recover from the mistake: Press <code>u</code> to undo the deletion.</li>
 						<li>Save and exit the editor by typing <code>:wq</code> and pressing Enter.</li>
