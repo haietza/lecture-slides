@@ -32,12 +32,12 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Before we write enterprise code, we need to know how to manage it.</li>
+							<li>Enterprise code can be complex, we need to learn how to manage it.</li>
+							<li>Version control tracks changes to files so we can view history, compare edits, or roll back mistakes.</li>
 							<li>Manual copying, timestamped files/folders were used in the early days.</li>
 							<li>Then came centralized systems, but if the server went down, work stopped.</li>
-							<li>Historically, version control stored 'deltas' — just the changes between files.</li>
+							<li>Historically, version control stored 'deltas' (just the changes between files).</li>
 							<li>Distributed systems like Git and Mercurial are peer-to-peer.</li>
-							<li>Git revolutionized version control by taking a snapshot of your entire project at a given point in time.</li>
 						</ul>
 					</aside>
 					<!-- Clicking this image opens it in a fullscreen overlay -->
@@ -51,10 +51,7 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Git uses project “snapshots” not file deltas/diffs.</li>
-							<li>Under the hood, Git bundles your code with meta-data into a 'blob' and assigns it a SHA-1 hash.</li>
-							<li>The SHA-1 hash (40 hex characters) is a unique identifier “key” in the database.</li>
-							<li>This hash ensures integrity; if a single bit changes, the hash changes.</li>
+							<li>Git revolutionized version control with snapshots.</li>
 						</ul>
 					</aside>
 					<!-- Clicking this image opens it in a fullscreen overlay -->
@@ -67,13 +64,6 @@
 
 
 				<section class="left">
-					<aside class="notes">
-						<ul>
-							<li>Working Directory: Where you edit files.</li>
-							<li>Staging Area (Index): Where you prepare files for commit.</li>
-							<li>Repository (.git directory): Where Git permanently stores the snapshots.</li>
-						</ul>
-					</aside>
 					<!-- Clicking this image opens it in a fullscreen overlay -->
 					<img 
 						src="imgs/git-3-stages.jpg" data-preview-image 
@@ -85,21 +75,12 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>When you <strong>edit</strong> a Java file, it's just in your Working Directory.</li>
-							<li>Git knows it's modified, but it won't track the changes until you 'stage' them with git add.</li>
-							<li><strong>Staging</strong> allows you to group logical changes together.</li>
-							<li>Finally, git <strong>commit</strong> takes everything on the stage and permanently stores it in the .git folder as a snapshot.</li>
+							<li>When you edit a Java file, it's just in your working directory.</li>
+							<li>Git knows it's modified, but it won't track the changes until you stage them.</li>
+							<li>Staging allows you to group logical changes together.</li>
+							<li>Finally, git commit takes everything staged and permanently stores it in the .git folder as a snapshot.</li>
 						</ul>
 					</aside>
-					<h3>The Basic Git Workflow</h3>
-					<ul>
-						<li class="fragment"><em>Edit</em> files in the <em>working directory</em>.</li>
-						<li class="fragment"><code>git add [filename(s)]</code>: Puts files in the <em>staging area</em>.</li>
-						<li class="fragment"><code>git commit -m "[commit message]"</code>: Puts files that are in the staging area into the <em>repository</em>.</li>
-					</ul>
-				</section>
-
-				<section class="left">
 					<!-- Clicking this image opens it in a fullscreen overlay -->
 					<img 
 						src="imgs/git-workflow.jpg" data-preview-image 
@@ -119,9 +100,9 @@
 					<ul>
 						<li>Connect to the course VM via VS Code SSH.</li>
 						<li>Open the terminal and navigate to your workspace using <code>cd</code>.</li>
-						<li>Create a new directory <code>mkdir git-lab-1</code> and enter it.</li>
+						<li>Create a new directory <code>mkdir git-activities</code> and enter it.</li>
 						<li>Initialize a new Git repository <code>git init</code>.</li>
-						<li>Run <code>ls -a</code> to see the hidden .git directory (this is the repository where Git will store all your snapshots and metadata).</li>
+						<li>Run <code>ls -a</code> to see the hidden .git directory.</li>
 					</ul>
 				</section>
 
@@ -129,7 +110,7 @@
 					<aside class="notes">
 						<ul>
 							<li>Recreate User.java on course VM with git repo so students can see working example after activity.</li>
-							<li>Solution is in /Users/michellemelton/development/cs3667/cs3667-materials/git-github/active-learning/git-lab-1</li>
+							<li>Solution is in /Users/michellemelton/development/cs3667/cs3667-materials/git-github/active-learning/git-activities</li>
 						</ul>
 					</aside>
 					<h3><i class="fa-solid fa-pencil"></i> Git - Part 2 (10 mins)</h3>
@@ -156,14 +137,15 @@
 						<ul>
 							<li>Use https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell if needed.</li>
 							<li>Recreate steps on course VM after students complete activity.</li>
-							<li>Solution is in /Users/michellemelton/development/cs3667/cs3667-materials/git-github/active-learning/git-lab-1</li>
+							<li>Solution is in /Users/michellemelton/development/cs3667/cs3667-materials/git-github/active-learning/git-activities</li>
 						</ul>
 					</aside>
 					<h3><i class="fa-solid fa-pencil"></i> Branching Context Switch (15 mins)</h3>
 					<ul class="dense-slide">
-						<li>In the existing repo, create and checkout a new branch: <code>git checkout -b feature-auth</code>.</li>
+						<li>Connect to the course VM and enter the git-activities directory.</li>
+						<li>Use <code>git checkout -b feature-auth</code> to create and checkout a new branch.</li>
 						<li>Add an Auth.java file. Commit it.</li>
-						<li>Run <code>git checkout main</code>. Observe that Auth.java disappears from the file explorer in VS Code!</li>
+						<li>Run <code>git checkout main</code> and observe that Auth.java disappears from the file explorer in VS Code!</li>
 						<li>Checkout feature-auth again to see it reappear.</li>
 						<li>Run <code>git branch -a</code>. Observe local and remote branches.</li>
 					</ul>
@@ -172,9 +154,9 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Merging brings isolated work back together.</li>
-							<li>If main hasn't changed since you branched off, Git just slides the pointer forward; a fast-forward.</li>
-							<li>But if someone else merged changes into main while you were working, Git performs a two-way merge, creating a new merge commit.</li>
+							<li>Merging brings isolated work (different branches) back together.</li>
+							<li>If main hasn't changed since you branched off, Git does a fast-forward merge.</li>
+							<li>But if someone else merged changes into main while you were working, Git performs a two-way merge.</li>
 						</ul>
 					</aside>
 					<h3>Types of Merges</h3>
@@ -209,11 +191,6 @@
 				</section>
 
 				<section class="left">
-					<aside class="notes">
-						<ul>
-							<li>If you both edited the same line of code, Git throws its hands up. This is a merge conflict.</li>
-						</ul>
-					</aside>
 					<h3>Merge Conflicts</h3>
 					<ul>
 						<li class="fragment">Occurs when <em>changes conflict</em> (e.g., same line edited in both branches).</li>
@@ -236,13 +213,14 @@
 						<ul>
 							<li>Use https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging if needed.</li>
 							<li>Recreate steps on course VM after students complete activity.</li>
-							<li>Solution is in /Users/michellemelton/development/cs3667/cs3667-materials/git-github/active-learning/git-lab-1</li>
+							<li>Solution is in /Users/michellemelton/development/cs3667/cs3667-materials/git-github/active-learning/git-activities</li>
 						</ul>
 					</aside>
 					<h3><i class="fa-solid fa-pencil"></i> Engineering a Conflict (15 mins)</h3>
 					<ul class="dense-slide">
-						<li>On main, edit User.java (e.g., add age field). Commit.</li>
-						<li>Checkout feature-auth. Edit the exact same line in User.java (e.g., add email field). Commit.</li>
+						<li>Connect to the course VM and enter the git-activities directory.</li>
+						<li>On main, edit User.java (add age field). Commit.</li>
+						<li>Checkout feature-auth. Edit the exact same line in User.java (add email field). Commit.</li>
 						<li>Checkout main and run <code>git merge feature-auth</code>.</li>
 						<li>Open User.java in VS Code. Use the UI to resolve the conflict (keep both).</li>
 						<li>Add and commit the resolved file to finalize the merge.</li>
@@ -259,16 +237,6 @@
 							<li>When we clone or fetch, we are downloading the chain.</li>
 						</ul>
 					</aside>
-					<h3>Working with Remotes</h3>
-					<ul>
-						<li class="fragment"><code>git clone [url]</code>: Creates a local repository of an already existing remote repository.</li>
-						<li class="fragment"><code>git remote add origin [url]</code>: Connects a local repo to a remote.</li>
-						<li class="fragment"><code>git push -u origin [branch]</code>: Pushes your local branch to the remote.</li>
-						<li class="fragment"><code>git fetch</code>: Pulls down remote data, but doesn't merge it.</li>
-					</ul>
-				</section>
-
-				<section class="left">
 					<!-- Clicking this image opens it in a fullscreen overlay -->
 					<img 
 						src="imgs/git-remotes.jpg" data-preview-image 
@@ -282,13 +250,15 @@
 						<ul>
 							<li>Have students create a repo on the App State GitHub.</li>
 							<li>Provide assistance on finding the URL of the remote repository they create.</li>
+							<li>Walk through creating the repo on GitHub (use emu instance, name repo with term code, e.g. git-activities-202710).</li>
 							<li>Use https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes if needed.</li>
 						</ul>
 					</aside>
 					<h3><i class="fa-solid fa-pencil"></i> The First Push (15 mins)</h3>
 					<ul>
 						<li>Create an empty repository on GitHub.</li>
-						<li>In your terminal, add the remote: <code>git remote add origin [your-url]</code>.</li>
+						<li>Connect to the course VM terminal and enter the git-activities directory.</li>
+						<li>Add the remote: <code>git remote add origin [your-url]</code>.</li>
 						<li>Push the code: <code class="language-bash">git push -u origin main</code>.</li>
 						<li>Verify the code appears on the GitHub website.</li>
 					</ul>
@@ -297,32 +267,15 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>In professional software engineering, you rarely push directly to main/main.</li>
+							<li>In professional software engineering, you rarely push directly to main.</li>
 							<li>You push a feature branch and open a Pull Request.</li>
-							<li>A PR is a request for your peers to review your code before it merges into the production branch.</li>
-							<li>This is where automated tests run and code reviews happen.</li>
-							<li>Commit early and often:
-								<ul>
-									<li>Descriptive commit messages help with debugging and code reviews.</li>
-									<li>If you break your code, it is easier to revert to the last working state with frequent commits.</li>
-									<li>Small commits make it easier to find exactly where a bug was introduced.</li>
-									<li>Frequent commits encourage more frequent integration with your team's code, preventing complicated merge conflicts that come from divergent large changes.</li>
-								</ul>
-							</li>
+							<li>It is where automated tests run and code reviews happen before merging to production.</li>
+							<li>Commit early and often.</li>
+							<li>Descriptive commit messages help with debugging and code reviews.</li>
+							<li>Small commits make it easier to find where a bug was introduced and to revert to the last working state.</li>
+							<li>Frequent commits encourage more frequent integration with your team's code, preventing complicated merge conflicts.</li>
 						</ul>
 					</aside>
-					<h3>The Pull Request Workflow</h3>
-					<ul>
-						<li class="fragment"><em>Clone</em> (one-time only).</li>
-						<li class="fragment">Create/checkout local <em>branch</em> for a change request.</li>
-						<li class="fragment">Work and <em>commit</em> locally.</li>
-						<li class="fragment"><em>Push</em> the branch to GitHub.</li>
-						<li class="fragment">On GitHub, generate a <em>Pull Request (PR)</em>.</li>
-						<li class="fragment">Review, approve, and <em>merge</em> on GitHub.</li>
-					</ul>
-				</section>
-
-				<section class="left">
 					<!-- Clicking this image opens it in a fullscreen overlay -->
 					<img 
 						src="imgs/git-pr.jpg" data-preview-image 
@@ -346,7 +299,7 @@
 					<h3><i class="fa-solid fa-pencil"></i> Collaborative PRs (15 mins)</h3>
 					<ul class="dense-slide">
 						<li>Work in pairs. Add your partner as a Collaborator on your GitHub repo.</li>
-						<li>In new directory on course VM, partner clones the repo, creates a branch feature-logger, adds a System.out.println to a method, commits, and pushes the branch to your repo.</li>
+						<li>In new git-pr directory on course VM, partner clones the repo, creates a branch feature-logger, adds a System.out.println to a method, commits, and pushes the branch to your repo.</li>
 						<li>Partner opens a Pull Request on GitHub.</li>
 						<li>You review the PR on GitHub, leave a comment, and click "Merge pull request".</li>
 						<li>Pull the merged changes locally: <code>git checkout main</code>, <code>git fetch origin</code>, <code>git merge origin/main</code>.</li>
@@ -357,21 +310,9 @@
 					<aside class="notes">
 						<ul>
 							<li>Git is forgiving locally, but unforgiving once you share your history.</li>
-							<li>If you accidentally stage a file you didn't mean to, git restore --staged brings it back to the working directory.</li>
-							<li>If you realize your last commit message was terrible, git commit --amend lets you fix it.</li>
-							<li>But remember: never amend or alter commits that your teammates have already pulled.</li>
 						</ul>
 					</aside>
 					<h3>Fixing Mistakes</h3>
-					<ul>
-						<li class="fragment">Discard working directory changes: <code>git restore [filename]</code> (removes uncommitted changes).</li>
-						<li class="fragment">Unstage a file: <code>git restore --staged [filename]</code>.</li>
-						<li class="fragment">Modify last commit: <code>git commit --amend</code> (use to fix typos in the last commit message or add missed files).</li>
-						<li class="fragment">DO NOT rewrite history on branches that have already been pushed to a remote repository!</li>
-					</ul>
-				</section>
-
-				<section class="left">
 					<!-- Clicking this image opens it in a fullscreen overlay -->
 					<img 
 						src="imgs/git-restore.jpg" data-preview-image 
@@ -381,6 +322,12 @@
 				</section>
 
 				<section class="left">
+					<aside class="notes">
+						<ul>
+							<li>If you accidentally stage a file you didn't mean to, git restore --staged brings it back to the working directory.</li>
+						</ul>
+					</aside>
+					<h3>Fixing Mistakes</h3>
 					<!-- Clicking this image opens it in a fullscreen overlay -->
 					<img 
 						src="imgs/git-restore-staged.jpg" data-preview-image 
@@ -392,12 +339,27 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
+							<li>If you realize your last commit message was terrible, git commit --amend lets you fix it.</li>
+							<li>But remember: never amend or alter commits that your teammates have already pulled.</li>
+						</ul>
+					</aside>
+					<h3>Fixing Mistakes</h3>
+					<ul>
+						<li class="fragment">Modify last commit: <code>git commit --amend</code> (use to fix typos in the last commit message or add missed files).</li>
+						<li class="fragment">DO NOT rewrite history on branches that have already been pushed to a remote repository!</li>
+					</ul>
+				</section>
+
+				<section class="left">
+					<aside class="notes">
+						<ul>
 							<li>The .gitignore file allows us to tell git to NOT track certain files (e.g. the .class files).</li>
 							<li>Complete steps on course VM when students have completed activity.</li>
 						</ul>
 					</aside>
 					<h3><i class="fa-solid fa-pencil"></i> Fixing Mistakes (15 mins)</h3>
 					<ul>
+						<li>Connect to the course VM terminal and enter the git-activities directory.</li>
 						<li>Add a file Secrets.txt containing dummy passwords. Stage it (<code>git add</code>).</li>
 						<li>Realize the security flaw! Unstage it using <code>git restore --staged Secrets.txt</code>.</li>
 						<li>Create a .gitignore file and add Secrets.txt to it.</li>
