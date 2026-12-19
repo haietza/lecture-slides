@@ -32,41 +32,41 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>In enterprise software, we don't compile files one by one using javac in the terminal. We automate the build process.</li>
-							<li>Today we're looking at GNU Make, a classic tool that builds executables from source files.</li>
-							<li>You define 'targets', like compile or clean, and the dependencies required to build them.</li>
-							<li>We also define macros for things like our JUnit library paths to keep our scripts clean and reusable.</li>
+							<li>In enterprise software, we don't compile files one by one using javac in the terminal.</li>
+							<li>We automate the build process.</li>
 						</ul>
 					</aside>
 					<h3>Build Automation: Make & Makefiles</h3>
 					<ul>
-						<li class="fragment">GNU Make is a tool which controls the <em>generation of executables</em> and other non-source files of a program from the program's <em>source files</em>.</li>
-						<li class="fragment">It is especially useful in C and C++ which have complex builds, but we will use it for <em>Java</em>.</li>
-						<li class="fragment">We will use Make to <em>compile</em> our Java projects, and to <em>run</em> Checkstyle, tests, and demos.</li>
+						<li class="fragment">GNU Make is a tool which <em>automates</em> the build process.</li>
+						<li class="fragment">It <em>builds executables</em> from a program's <em>source files</em>.</li>
+						<li class="fragment">Define <em>targets</em> (compile or clean) and the <em>dependencies</em> required to build them.</li>
+						<li class="fragment">Define <em>macros</em> (JUnit library path) to keep scripts clean and reusable.</li>
+						<li class="fragment">Use Make to <em>compile</em> Java projects, and to <em>run</em> Checkstyle, tests, and demos.</li>
 					</ul>
 				</section>
 
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Lines 1-2 are macros. When used in the makefile, they are replaced with whatever is on the right side of the equals.</li>
-							<li>Line 4 is a special target that runs when "make" is run in the command line without any arguments passed to it.</li>
-							<li>Line 5 is the command that runs for the default target. @echo prints a string to the command line.</li>
+							<li>1-2 are macros. They are replaced with whatever is on the right side of the equals.</li>
+							<li>4 is a target that runs when "make" is run in the command line without any arguments passed to it.</li>
+							<li>5 is the command that runs for the default target. @echo prints a string to the command line.</li>
 							<li>It has the TAB character before the command. Spaces do not work!</li>
-							<li>Line 7 is a normal target. It is run when typing "make compile" in the command line.</li>
-							<li>$(JUNIT_LIB) is a dependency, and an example of a macro being used.</li>
+							<li>7 is a normal target. It runs with "make compile".</li>
+							<li>$(JUNIT_LIB) is a dependency, and an example of a macro.</li>
 							<li>The dependency tells the makefile we need lib/junit-platform-console-standalone-6.0.2.jar to run this command.</li>
-							<li>Line 8 is the command that runs when we run make compile.</li>
-							<li>It is the same as we would type in the command line (compiles our Java code).</li>
-							<li>(Line 2) The JFLAGS macro tells java to put our class files in the bin directory (-d is destination) and the code we are using is in the src folder.</li>
+							<li>8 is the command that runs with "make compile".</li>
+							<li>It is the same as we would type in the command line.</li>
+							<li>2 The JFLAGS macro tells java to put our class files in the bin directory (-d is destination) and the code we are using is in the src folder.</li>
 							<li>The -cp flag (class path) tells java where other dependencies are for our program (the jar file in the JUNIT_LIB macro).</li>
 							<li>The remainder of line 8 is the path to the java file(s) that we want to compile (Demo.java in the src/mypackage directory).</li>
-							<li>Line 10 is the dependency that is not a macro. We need the .class file to run our Java program.</li>
-							<li>Line 11 is the command to run the Demo program.</li>
-							<li>(Line 1) We want the jar on our class path, but we also need bin (where our .class files are) on it. These multiple locations are separated by a colon.</li>
+							<li>10 is a dependency that is not a macro. We need the .class file to run our Java program.</li>
+							<li>11 is the command to run the Demo program.</li>
+							<li>1 We want the jar on our class path, but we also need bin (where our .class files are). Multiple locations are separated by a colon.</li>
 							<li>mypackage/Demo is the file we are running. If it is in a package, we need to put the package name/the file name. We do not put bin since bin is not a package.</li>
-							<li>Line 13 is the clean target that removes compiled files.</li>
-							<li>Line 14 removes class files from directories in the bin directory. ** refers to any directory and *.class refers to any file with the .class extension.</li>
+							<li>13 is the clean target that removes compiled files.</li>
+							<li>14 removes class files from directories in the bin directory. ** refers to any directory and *.class refers to any file with the .class extension.</li>
 						</ul>
 					</aside>
 					<h3>Anatomy of a Makefile</h3>
@@ -114,10 +114,8 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Code is read far more often than it is written. In a team of 30 developers, if everyone formats code differently, it becomes unreadable.</li>
-							<li>Checkstyle is an automated tool that enforces a coding standard, like the Google Java Style Guide.</li>
-							<li>It runs via the command line using a JAR file and an XML configuration file.</li>
-							<li>See https://checkstyle.sourceforge.io/checks.html for more info (linked in Resources in Canvas course).</li>
+							<li>In a team of 30 developers, if everyone formats code differently, it becomes unreadable.</li>
+							<li>In modern enterprise environments, code with Checkstyle violations is automatically rejected by the version control system during a pull request.</li>
 						</ul>
 					</aside>
 					<h3>What is Checkstyle?</h3>
@@ -135,16 +133,8 @@
 				</section>
 
 				<section class="left">
-					<h3>Running and Configuring Checkstyle</h3>
-					<ul>
-						<li class="fragment">The command to run checkstyle looks like: <code>java -jar [path-to-jar] -c [path-to-xml] [path-to-files]</code>.</li>
-						<li class="fragment">The <code>-c</code> flag tells checkstyle that the following argument will be the xml file from which to read checks.</li>
-					</ul>
-				</section>
-
-				<section class="left">
 					<h3>Running Checkstyle</h3>
-					<pre><code class="language-bash" data-trim>java -jar ./checkstyle-13.2.0-all.jar -c ./styles.xml src/*.java</code></pre>
+					<pre><code class="language-bash fragment" data-trim>java -jar ./checkstyle-13.2.0-all.jar -c ./styles.xml src/*.java</code></pre>
 					<ul>
 						<li class="fragment">checkstyle-13.2.0-all.jar is in the <em>current directory</em> and is a valid <em>checkstyle jar file</em>.</li>
 						<li class="fragment">styles.xml is in the <em>current directory</em> and is a valid <em>checkstyle xml file</em>.</li>
@@ -155,21 +145,20 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Line 1 declares version 1.0 xml file</li>
-							<li>Lines 2-4 define configuration of file as checkstyle file; DTD stands for document type declaration</li>
-							<li>Line 5 is a checkstyle module; Checker will always be first</li>
-							<li>Line 6 is a module that checks for new lines at the end of the file; all module names must be recognized by checkstyle</li>
-							<li>It has nothing inside of it, so it is closed in the same line</li>
-							<li>Line 7 is the TreeWalker module, which needs a lot of modules inside it</li>
-							<li>Line 8 begins the indentation module, which checks indentation</li>
-							<li>Line 9 is a property of its containing module; it is self-closed</li>
-							<li>The property name must be one checkstyle recognizes; it gives some extra information to the module</li>
+							<li>2-4 define configuration of file as checkstyle file</li>
+							<li>5 is a checkstyle module; Checker will always be first</li>
+							<li>6 is a module that checks for new lines at the end of the file</li>
+							<li>Module names must be recognized by checkstyle</li>
+							<li>7 is the TreeWalker module, which needs modules inside it</li>
+							<li>8 begins the indentation module, which checks indentation</li>
+							<li>9 is a property of its containing module</li>
+							<li>The property name must be recognized by checkstyle; it gives some extra information to the module</li>
 							<li>Properties also have values; this value tells checkstyle that the tabs should be 4 spaces long</li>
-							<li>Lines 10-12: Modules that are not self-closed must have a corresponding closing tag</li>
+							<li>See https://checkstyle.sourceforge.io/checks.html for more configuration options (linked in Resources in Canvas course).</li>
 						</ul>
 					</aside>
 					<h3>Configuring Checkstyle</h3>
-					<pre><code class="language-xml" data-line-numbers="1|2-4|5|6|7|8|9|10-12" data-trim>
+					<pre><code class="language-xml" data-line-numbers="2-4|5|6|7|8|9" data-trim>
 						&lt;?xml version="1.0"?&gt;
 						&lt;!DOCTYPE module PUBLIC
 							"-//Puppy Crawl//DTD Check Configuration 1.2//EN"
@@ -190,7 +179,6 @@
 						<ul>
 							<li>Student repos based on https://github.com/appstate-cs-classroom-3667/mm-mcj-active-learning</li>
 							<li>java -jar checkstyle-13.2.0-all.jar -c styles.xml CheckstyleDemo.java</li>
-							<li>In modern enterprise environments, code with Checkstyle violations is automatically rejected by the version control system during a pull request.</li>
 							<li>Solution in /Users/michellemelton/development/cs3667/cs3667-materials/mcj/active-learning/checkstyle</li>
 						</ul>
 					</aside>
@@ -205,12 +193,12 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Unit testing is done by developers, often written before writing code</li>
+							<li>Unit testing done by developers, often written before code</li>
 							<li>Integration testing is done by testing team</li>
 							<li>E2E testing is done by developers</li>
-							<li>Lots of other kinds of Testing
+							<li>Lots of other kinds of testing
 								<ul>
-									<li>Acceptance: Done by customer</li>
+									<li>Acceptance: Done by customer (meets requirements)</li>
 									<li>Load: Concurrent requests, lots of data</li>
 									<li>Security: Penetration, injection</li>
 									<li>Usability: User experience</li>
@@ -237,9 +225,9 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>If you are testing a class that saves to a database, you don't want your unit test actually writing to a real database.</li>
-							<li>We isolate the component using a Test Doubles (stand-ins), in place of the dependency.</li>
-							<li>Fakes: For example, instead of calling a database API to get a value, an in-memory database is used.</li>
+							<li>If you are testing code that saves to a database, you don't want test writing to a real database.</li>
+							<li>We isolate the component using Test Doubles (stand-ins), in place of the dependency.</li>
+							<li>Fakes: For example, instead of calling a database API, an in-memory database is used.</li>
 						</ul>
 					</aside>
 					<h3>Isolating from the System</h3>
@@ -268,10 +256,10 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Test Suite: With JUnit, this is a Java class.</li>
-							<li>Test: With JUnit, this is a method with the @Test decorator.</li>
+							<li>Test Suite: In JUnit, this is a Java <strong>class</strong>.</li>
+							<li>Test: In JUnit, this is a <strong>method</strong> with the @Test decorator.</li>
 							<li>Assertion: One of the many assertion functions provided by the JUnit Library.</li>
-							<li>Lifecycle Hooks: In JUnit, these are methods specified by certain decorators such as beforeEach or afterEach.</li>
+							<li>Lifecycle Hooks: In JUnit, these are methods specified with certain decorators such as beforeEach or afterEach.</li>
 						</ul>
 					</aside>
 					<h3>Unit Testing Parts</h3>
@@ -297,23 +285,21 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Line 1 is the import for the assertEquals function; all assert functions are static.</li>
-							<li>Line 2 is the import for the Test decorator; decorators are not static.</li>
-							<li>Line 3 is the import for the BeforeEach decorator used to make a lifecycle hook; BeforeEach run before every test.</li>
-							<li>Line 5 is our test suite (name of class is irrelevant).</li>
-							<li>Line 6: It is good practice to use constants for values in tests.</li>
-							<li>Line 7: Make a field for the class we are testing (MyClass).</li>
-							<li>Line 9: BeforeEach decorator specifies that the beforeEach function will run before every test.</li>
-							<li>Line 10: Method to run before each test; name is irrelevant.</li>
-							<li>Line 11 initializes test object; every class gets a fresh test object.</li>
-							<li>Line 14: Test decorator specifies the method is a JUnit test.</li>
-							<li>LIne 15 declares test method; name is irrelevant but should describe what is being tested.</li>
-							<li>Line 16 is assertion that states the return value from getName should be equal to TEST_NAME constant.</li>
+							<li>1-3 are imports for assertions, test and lifestyle hook decorators.</li>
+							<li>5 is our <strong>test suite</strong> (name is irrelevant).</li>
+							<li>6: It is good practice to use constants for values in tests.</li>
+							<li>7: Make a field for the class we are testing (MyClass).</li>
+							<li>9: BeforeEach decorator specifies that the beforeEach function will run before every <strong>test</strong>.</li>
+							<li>10: Method to run before each test (name is irrelevant).</li>
+							<li>11 initializes test object; every class gets a fresh test object.</li>
+							<li>14: Test decorator specifies the method is a JUnit test.</li>
+							<li>15 declares test method; name is irrelevant but should describe what is being tested.</li>
+							<li>16 is assertion that states the return value from getName should be equal to TEST_NAME constant.</li>
 							<li>First argument (TEST_NAME) is expected value; second argument is actual value.</li>
 							<li>The MyClass constructor accepts 1 string and should store that value in a field; the getName function should return the value from that field.</li>
 						</ul>
 					</aside>
-					<pre><code class="language-java" data-line-numbers="1|2|3|5|6|7|9|10|11|14|15|16" data-trim>
+					<pre><code class="language-java" data-line-numbers="1-3|5|6|7|9|10|11|14|15|16" data-trim>
 						import static org.junit.jupiter.api.Assertions.assertEquals;
 						import org.junit.jupiter.api.Test;
 						import org.junit.jupiter.api.BeforeEach;
@@ -399,6 +385,11 @@
 
 				<section class="left">
 					<h3>Running JUnit</h3>
+					<aside class="notes">
+						<ul>
+							<li>We have to compile the code with the junit jar.</li>
+						</ul>
+					</aside>
 					<pre><code class="language-bash fragment" data-trim>javac -cp junit-platform-console-standalone-6.0.2.jar *.java</code></pre>
 					<pre><code class="language-bash fragment" data-trim>java -jar ./junit-platform-console-standalone-6.0.2.jar execute -cp . --scan-classpath</code></pre>
 					<ul class="dense-slide">
@@ -421,7 +412,7 @@
 					</aside>
 					<h3><i class="fa-solid fa-pencil"></i> JUnit Practice (10 mins)</h3>
 					<ul class="dense-slide">
-						<li>In the mcj-active-learning repository, <code>cd junit</code>.</li>
+						<li>Clone the mcj-active-learning repository, <code>cd junit</code>.</li>
 						<li>Implement the <code>add(int a, int b)</code> method in Calculator.java.</li>
 						<li>Write a JUnit 5 test class named CalculatorTest.java.</li>
 						<li>Implement a <code>@BeforeEach</code> method to instantiate the Calculator, and write two <code>@Test</code> methods using <code>assertEquals</code> to verify the addition logic.</li>
@@ -470,8 +461,8 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Line 3: import for our new output location</li>
-							<li>Line 4: import to save original System.out</li>
+							<li>3: import for our new output location</li>
+							<li>4: import to save original System.out</li>
 						</ul>
 					</aside>
 					<h3>Redirecting System.out Example</h3>
@@ -489,9 +480,9 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Line 2: field for class we are testing</li>
-							<li>Line 3: field to store the new output location</li>
-							<li>Line 4: field to store the original System.out</li>
+							<li>2: field for class we are testing</li>
+							<li>3: field to store the new output location</li>
+							<li>4: field to store the original System.out</li>
 						</ul>
 					</aside>
 					<h3>Redirecting System.out Example</h3>
@@ -506,13 +497,13 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Line 2: runs before every test</li>
-							<li>Line 3: save the original System.out</li>
-							<li>Line 4: create our new output location</li>
-							<li>Line 5: set System.out to the new location</li>
-							<li>Line 6: initialize our test field</li>
-							<li>Line 9: runs after every test</li>
-							<li>Line 10: reset System.out to the original location</li>
+							<li>2: runs before every test</li>
+							<li>3: save the original System.out</li>
+							<li>4: create our new output location</li>
+							<li>5: set System.out to the new location</li>
+							<li>6: initialize our test field</li>
+							<li>9: runs after every test</li>
+							<li>10: reset System.out to the original location</li>
 						</ul>
 					</aside>
 					<h3>Redirecting System.out Example</h3>
@@ -534,13 +525,13 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Line 2: our test function</li>
-							<li>Line 3: call the method that prints</li>
-							<li>Line 4: assert that the expected output is equal to the actual output</li>
-							<li>Line 6: helper method used to get the printed output</li>
-							<li>Line 7: flush all data from the PrintStream into our ByteArrayOutputStream</li>
-							<li>Line 8: return the output with return characters stripped.
-							<li>Stripping return characters ensure the test works on mac, unix, and windows.</li>
+							<li>2: our test function</li>
+							<li>3: call the method that prints</li>
+							<li>4: assert that the expected output is equal to the actual output</li>
+							<li>6: helper method used to get the printed output</li>
+							<li>7: flush all data from the PrintStream into our ByteArrayOutputStream</li>
+							<li>8: return the output with return characters stripped
+							<li>Stripping return characters ensure the test works on mac, unix, and windows</li>
 						</ul>
 					</aside>
 					<h3>Redirecting System.out Example</h3>
@@ -604,8 +595,8 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Line 3: import for new input location</li>
-							<li>Line 4: import to save original input location</li>
+							<li>3: import for new input location</li>
+							<li>4: import to save original input location</li>
 						</ul>
 					</aside>
 					<h3>Redirecting System.in Example</h3>
@@ -623,9 +614,9 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Line 2: field to store object we are testing</li>
-							<li>Line 3: field to store original input location</li>
-							<li>Line 4: field to store new input location</li>
+							<li>2: field to store object we are testing</li>
+							<li>3: field to store original input location</li>
+							<li>4: field to store new input location</li>
 						</ul>
 					</aside>
 					<h3>Redirecting System.in Example</h3>
@@ -640,12 +631,12 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Line 2: runs before every test</li>
-							<li>Line 3: initialize object we are testing</li>
-							<li>Line 4: save original System.in</li>
-							<li>Note that we are not initializing the new input. That is done in the tests. This is because each test will require different input.</li>
-							<li>Line 7: runs after every test</li>
-							<li>Line 8: resets System.in to the keyboard</li>
+							<li>2: runs before every test</li>
+							<li>3: initialize object we are testing</li>
+							<li>4: save original System.in</li>
+							<li>Note that we are not initializing the new input. That is done in the tests because each test will require different input.</li>
+							<li>7: runs after every test</li>
+							<li>8: resets System.in to the keyboard</li>
 						</ul>
 					</aside>
 					<h3>Redirecting System.in Example</h3>
@@ -665,12 +656,12 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Line 2: Our test function</li>
-							<li>Line 3: String to use as input. This string is equivalent to the user entering two numbers</li>
-							<li>Line 4: Create our input stream</li>
-							<li>Line 5: Set System.in to our input</li>
-							<li>Line 6: Call the method that reads from System.in</li>
-							<li>Line 7: Make an assertion about the results</li>
+							<li>2: Our test function</li>
+							<li>3: String to use as input, equivalent to the user entering two numbers</li>
+							<li>4: Create our input stream</li>
+							<li>5: Set System.in to our input</li>
+							<li>6: Call the method that reads from System.in</li>
+							<li>7: Make an assertion about the results</li>
 						</ul>
 					</aside>
 					<h3>Redirecting System.in Example</h3>
@@ -703,9 +694,8 @@
 					</aside>
 					<h3><i class="fa-solid fa-pencil"></i> Redirect Practice (10 mins)</h3>
 					<ul>
-						<li>Work in pairs.</li>
 						<li>Clone the mcj-active-learning repository, <code>cd redirect</code>.</li>
-						<li>Open RatingPromptTest.java.</li>
+						<li>Work in pairs. Open RatingPromptTest.java.</li>
 						<li>Partner A completes the (A) TODOs for redirecting System.out.</li>
 						<li>Partner B completes the (B) TODOs for redirecting System.in.</li>
 					</ul>
@@ -758,18 +748,24 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>The build file we will be using is a simplified version of what is generated with gradle init (to make it easier for us to learn how to use gradle).</li>
-							<li>We are using the newer, default Kotlin version.</li>
-							<li>The build file we are using is just a basic example for building, linting, and testing our Java code; there are many more options and features that can be implemented.</li>
+							<li>Our build file is a simplified version of what is generated with gradle init (to make it easier for us to learn).</li>
+							<li>It uses the newer, default Kotlin version.</li>
+							<li>Our build file is just a basic example for building, linting, and testing; there are many more options.</li>
 							<li>Plugins declare the build capabilities the project needs.</li>
-							<li>java: enables compiling, testing and packaging Java source code</li>
-							<li>checkstyle: enables rule enforcement against Java files</li>
+							<ul>
+								<li>java: enables compiling, testing and packaging Java source code</li>
+								<li>checkstyle: enables rule enforcement against Java files</li>
+							</ul>
 							<li>Repositories tell Gradle where to download dependencies from.</li>
-							<li>Maven Central is the largest public Java package registry.</li>
-							<li>All JUnit libraries will be resolved from here automatically.</li>
+							<ul>
+								<li>Maven Central is the largest public Java package registry.</li>
+								<li>All JUnit libraries will be resolved from here automatically.</li>
+							</ul>
 							<li>The Java toolchain is part of the project configuration.</li>
-							<li>It pins the Java version for the entire project.</li>
-							<li>This configuraton guarantees every developer compiles with the same JDK.</li>
+							<ul>
+								<li>It pins the Java version for the entire project.</li>
+								<li>It guarantees every developer compiles with the same JDK.</li>
+							</ul>
 						</ul>
 					</aside>
 					<h3>The Gradle build File</h3>
@@ -794,11 +790,13 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>The dependencies declare the libraries the project needs and when it needs them.</li>
-							<li>Gradle connects to Maven Central, downloads the JUnit JAR and any JARs that that JAR needs, and adds them all to your classpath automatically.</li>
-							<li>platform(bom) imports a Bill of Materials that aligns all JUnit module versions automatically.</li>
-							<li>testImplementation is available when compiling and running tests, not in production code.</li>
-							<li>testRuntimeOnly is only needed at runtime, not at compile time.</li>
+							<li>The dependencies declare the libraries needed and when they are needed.</li>
+							<ul>
+								<li>Gradle connects to Maven Central, downloads the JUnit JAR and any JARs that it needs, and adds them to the classpath.</li>
+								<li>platform(bom) imports a Bill of Materials that aligns all JUnit module versions.</li>
+								<li>testImplementation is available when compiling and running tests, not in production code.</li>
+								<li>testRuntimeOnly is only needed at runtime, not at compile time.</li>
+							</ul>
 							<li>The task configuration tells Gradle how to run your tests.</li>
 							<li>useJUnitPlatform() activates the JUnit 5 test engine.</li>
 						</ul>
@@ -821,13 +819,17 @@
 					<aside class="notes">
 						<ul>
 							<li>The checkstyle configuration tells Gradle how to enforce your styles.</li>
-							<li>toolVersion pins a specific Checkstyle version for consistency.</li>
-							<li>configFile points to your rule set; this is where your styles are defined.</li>
-							<li>isIgnoreFailures = false means style violations fail the build, they are not optional (necessary for CI/CD pipelines).</li>
+							<ul>
+								<li>toolVersion pins a specific Checkstyle version for consistency.</li>
+								<li>configFile points to your rule set.</li>
+								<li>isIgnoreFailures = false means style violations fail the build (necessary for CI/CD pipelines).</li>
+							</ul>
 							<li>The checkstyle reports control the format of the Checkstyle output.</li>
-							<li>Disables XML reports which are machine-readable, better for CI/CD pipelines.</li>
-							<li>Enables HTML reports which are easier for humans to read.</li>
-							<li>The Report location: build/reports/checkstyle/main.html</li>
+							<ul>
+								<li>Disables XML reports which are machine-readable, better for CI/CD pipelines.</li>
+								<li>Enables HTML reports which are easier for humans to read.</li>
+								<li>The Report location: build/reports/checkstyle/main.html</li>
+							</ul>
 						</ul>
 					</aside>
 					<h3>The Gradle build File</h3>
@@ -861,12 +863,15 @@
 					<aside class="notes">
 						<ul>
 							<li>test: Implicitly runs classes and testClasses first</li>
-							<li>Executes every method annotated with @Test</li>
-							<li>Prints pass/fail summary to the terminal, full report at: build/reports/tests/test/index.html</li>
+							<ul>
+								<li>Executes every method annotated with @Test</li>
+								<li>Prints pass/fail summary to the terminal, full report at: build/reports/tests/test/index.html</li>
+							</ul>
 							<li>clean: Gradle is aggressive about caching — if nothing has changed, it skips tasks entirely and reports UP-TO-DATE</li>
-							<li>Occasionally the cache gets stale, or you want to verify a completely fresh build</li>
+							<ul>
+								<li>Occasionally the cache gets stale, or you want to verify a completely fresh build</li>
+							</ul>
 							<li>build: Compiles production code and test code, runs Checkstyle, runs all tests, fails if any step fails</li>
-							<li>If finish lecture on time, allow students to begin work on the Gradle assignment in the Canvas course.</li>
 						</ul>
 					</aside>
 					<h3>Gradle Commands</h3>
