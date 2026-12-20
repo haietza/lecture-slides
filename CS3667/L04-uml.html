@@ -159,15 +159,13 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>The next step in our modeling is to dive deeper into each use case by considering an activity diagram.</li>
-							<li>Activity diagrams are another way we model the functional perspective (what does the system do, what happens in the system).</li>
-							<li>They actually straddle functional (documenting workflows and use case flows) and dynamic (showing control flow during execution).</li>
-							<li>But we will study them here, since they show what happens, not who does it, slightly different from some dynamic perspective models we will explore.</li>
-							<li>Diamonds are your if-statements made visual.</li>
-							<li>Always label both paths out of a diamond — typically something like [yes]/[no] or [valid]/[invalid].</li>
-							<li>A fork is where your program says 'do both of these at the same time'.</li>
-							<li>The join is where you say 'wait until both are done before moving on.'</li>
-							<li>Activity diagrams are great for modeling business logic, use case flows, or any algorithm before you write the code. Think of it as pseudocode you can draw.</li>
+							<li>The next step is to dive deeper into each use case by considering an activity diagram.</li>
+							<li>Activity diagrams are another way we model the functional perspective (what does the system do).</li>
+							<li>They actually straddle functional (documenting use case flow) and dynamic (showing control flow during execution).</li>
+							<li>Always label both paths out of a diamond, something like [yes]/[no] or [valid]/[invalid].</li>
+							<li>A fork says 'do both of these at the same time'.</li>
+							<li>The join says 'wait until both are done before moving on.'</li>
+							<li>Activity diagrams are like pseudocode you can draw.</li>
 						</ul>
 					</aside>
 					<h3>Activity Diagrams</h3>
@@ -207,11 +205,11 @@
 					<aside class="notes">
 						<ul>
 							<li>Then we think about the Deposit Funds use case.</li>
-							<li>Here we notice quite a bit of repetition/duplication between the two activity diagrams.</li>
-							<li>A general software development principle is to eliminate duplication. But, how?</li>
+							<li>We notice quite a bit of repetition/duplication between the two activity diagrams.</li>
+							<li>A general software development principle is to eliminate duplication.</li>
 							<li>You're probably familiar with a similar situation regarding classes.</li>
 							<li>If two classes have common fields we can "factor out" the commonalities into a super class and then inherit them in subclasses.</li>
-							<li>Similarly, here, we can "factor out" the authentication activities that are repeated into their own activity diagram (hence into their own use case!)</li>
+							<li>Similarly, here, we can "factor out" the authentication activities that are repeated into their own activity diagram.</li>
 						</ul>
 					</aside>
 					<h3>Activity Diagrams</h3>
@@ -227,8 +225,8 @@
 				<section class="left dense-slide">
 					<aside class="notes">
 						<ul>
-							<li>We have now factored out the duplication into a separate authenticate activity and withdraw cash and deposit funds are separate activity diagrams.</li>
-							<li>Knowing that this is occurring in ALL of our four primary use cases, we can revision our use case diagram to "include" this new Authenticate use case.</li>
+							<li>We have now factored out the duplication into a separate authenticate activity diagram.</li>
+							<li>Knowing that this occurs in ALL of our four primary use cases, we can revision our use case diagram to "include" this new Authenticate use case.</li>
 						</ul>
 					</aside>
 					<h3>Activity Diagrams</h3>
@@ -254,10 +252,9 @@
 				<section class="left dense-slide">
 					<aside class="notes">
 						<ul>
-							<li>Think of it as the base case reaches out to grab the included behavior.</li>
 							<li>The arrow direction says WithdrawCash calls Authenticate.</li>
 							<li>Typically returns back to originating use case.</li>
-							<li>This is kind of messy though. Lots of crossing lines. Can we simplify this?</li>
+							<li>This is kind of messy though. Can we simplify this?</li>
 						</ul>
 					</aside>
 					<h3>Relationships: Include</h3>
@@ -273,10 +270,9 @@
 				<section class="left dense-slide">
 					<aside class="notes">
 						<ul>
-							<li>BUT this diagram is actually "saying" the wrong thing.</li>
-							<li>This models a system that says the customer's intention  is to authenticate.</li>
-							<li>Many times one model might be a bit more clear than another, but this is definitely WRONG.</li>
-							<li>Another approach is to show the included (factored out) Authenticate use case on a separate, more-detailed page.</li>
+							<li>This diagram models a system that says the customer's intention is to authenticate.</li>
+							<li>One model might be more clear than another, but this is definitely WRONG.</li>
+							<li>Another approach is to show the included Authenticate use case on a separate, more-detailed page.</li>
 						</ul>
 					</aside>
 					<h3>Relationships: Include</h3>
@@ -292,9 +288,8 @@
 				<section class="left dense-slide">
 					<aside class="notes">
 						<ul>
-							<li>The more detailed version of the Withdraw Cash use case has the advantage that we can also begin to model other advanced relationships.</li>
-							<li>Modeling helps us gain better understanding, things we need to consider, debate worthiness to converge on best model before starting to write code.</li>
-							<li>Imagine trying to think of all these use cases/components/flows in the middle of lines and lines of code!</li>
+							<li>The more detailed version has the advantage that we can also model other relationships.</li>
+							<li>Modeling helps us gain better understanding, things we need to consider to converge on best model before starting to code.</li>
 						</ul>
 					</aside>
 					<h3>Relationships: Include</h3>
@@ -310,7 +305,6 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Think of it as the exception is extending or adding to the base.</li>
 							<li>NSF -> WithdrawCash, the exception hangs off the base.</li>
 							<li>May not return to originating use case.</li>
 						</ul>
@@ -363,7 +357,6 @@
 				<section class="left dense-slide-extra">
 					<aside class="notes">
 						<ul>
-							<li>Tell students they will see five short ATM scenarios. For each one they must do two things: name the relationship type (include, extend, or generalization) and write one sentence explaining why.</li>
 							<li>Solution in /Users/michellemelton/development/cs3667/cs3667-materials/uml/active-learning/atm-scenarios.md</li>
 						</ul>
 					</aside>
@@ -381,18 +374,15 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Now we move on to modeling the static perspective (what objects are involved, what are their attributes, what operations do they perform).</li>
-							<li>In an object-oriented system, objects are the 'first class' members, so these models should be somewhat familiar to us.</li>
-							<li>When you have requirements, documentation, or a conversation about a system, use these two techniques to find your candidate classes.</li>
-							<li>Noun extraction: Read any description of the system. Underline every noun. Each noun is a candidate object.</li>
+							<li>Now we look at modeling the static perspective (what objects are involved, their attributes, their operations).</li>
 						</ul>
 					</aside>
 					<h3>Candidate Object Identification</h3>
 					<ul>
 						<li class="fragment">Techniques to find <em>candidate classes</em>:
 							<ul>
-								<li class="fragment">Noun Extraction</li>
-								<li class="fragment">BCE Taxonomy</li>
+								<li class="fragment">Noun Extraction: Each noun in the system description is a candidate object.</li>
+								<li class="fragment">BCE Taxonomy: Categorize classes by their role in the system.</li>
 							</ul>
 						</li>
 					</ul>
@@ -401,19 +391,19 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Once we have identified the nouns, we can use EAR to determine which should become classes.</li>
-							<li>First, we determine if it has independent identity in the system (e.g. not an actor or the system itself).</li>
-							<li>Then, we consider if it has at least one persistent attribute.</li>
-							<li>Finally, we consider if it has relationships to other entities.</li>
+							<li>Use EAR to determine which nouns should become classes.</li>
+							<li>Entity: It has independent identity in the system (e.g. not an actor or the system itself).</li>
+							<li>It has at least one persistent attribute.</li>
+							<li>It has relationships to other entities.</li>
 							<li>If it has each of these qualities, we should consider making it a class.</li>
 						</ul>
 					</aside>
 					<h3>Turning Candidate Objects into Classes</h3>
 					<p class="fragment">For each candidate, evaluate it using the <em>E.A.R. framework</em>:</p>
 					<ul class="dense-slide">
-						<li class="fragment">Entity: What <em>"thing"</em> is it? Does it contain <em>component parts</em>?</li>
-						<li class="fragment">Attributes: What <em>attributes</em> describe the entity? Note that while these become fields, not all fields (like flags or counters) are attributes.</li>
-						<li class="fragment">Relationships: What other entities does this entity <em>need or use</em>?</li>
+						<li class="fragment">What <em>entity</em> is it? Does it contain component parts?</li>
+						<li class="fragment">What <em>attributes</em> describe it? While these become fields, not all fields (flags or counters) are attributes.</li>
+						<li class="fragment">What <em>relationships</em> does it have with other entities?</li>
 					</ul>
 				</section>
 
@@ -435,12 +425,11 @@
 					<aside class="notes">
 						<ul>
 							<li>EAR gets us most of the way there, but can only see things that store data.</li>
-							<li>The objects responsible for actually running a withdrawal — checking the balance, calling the bank, telling the dispenser to release cash — those don't store anything. They just orchestrate.</li>
-							<li>EAR will never surface them because they fail the attributes test.</li>
-							<li>So we need one more step that answers a different question: not 'what data does this class hold,' but 'what role does this class play in the system.'</li>
+							<li>The objects responsible for running a withdrawal don't store anything, they just orchestrate (checking the balance, calling the bank, telling the dispenser to release cash).</li>
+							<li>EAR won't surface them because they fail the attributes test.</li>
+							<li>We need one more step that answers 'what role does this class play in the system.'</li>
 							<li>For large systems, it can be useful to categorize similar things.</li>
-							<li>Problem: If we put UI, business logic, and data in one class, our system becomes a fragile "God Class."</li>
-							<li>Solution (BCE): Categorize our classes into three types.</li>
+							<li>BCE categorizes our classes into three types.</li>
 						</ul>
 					</aside>
 					<h3>The BCE Taxonomy</h3>
@@ -467,10 +456,8 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Accepting a card requires writing specific command bit patterns to device driver memory locations (turn on the rollers to accept a card).</li>
-							<li>Initiating that command requires a second write to a separate memory location (to initiate that command request).</li>
-							<li>This is hardware-protocol logic; volatile, vendor-specific, and completely irrelevant to your business logic.</li>
-							<li>The CardReader object is inside our system, but up against the boundary acting as a conduit to the outside world device.</li>
+							<li>Accepting a card requires hardware-protocol logic; volatile, vendor-specific, and completely irrelevant to your business logic.</li>
+							<li>The CardReader object is inside our system, at the boundary acting as a conduit to the outside world device.</li>
 						</ul>
 					</aside>
 					<h3>Boundary Objects: CardReader Example</h3>
@@ -488,7 +475,6 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Control objects manage behavior; they coordinate the other objects so neither entity nor boundary objects have to.</li>
 							<li>Where Entity objects are the nouns, Control objects are the verbs (withdraw, authenticate, deposit).</li>
 						</ul>
 					</aside>
@@ -504,10 +490,7 @@
 					<aside class="notes">
 						<ul>
 							<li>The AtmController object instantiates boundary objects.</li>
-							<li>Its main menu would create a WithdrawController object when the user indicates they want to make a withdrawal.</li>
-							<li>The WithdrawController object manages the flow of the transation.</li>
-							<li>When the transation is complete, the WithdrawController object is done and not re-used.</li>
-							<li>A subsequent withdrawal will get a new WithdrawController object, you cannot accidentally carry a balance from one withdrawal into the next.</li>
+							<li>Its main menu creates a WithdrawController object when the user indicates they want to make a withdrawal.</li>
 						</ul>
 					</aside>
 					<h3>Control Objects: ATM Example</h3>
@@ -518,7 +501,7 @@
 								<li class="fragment">WithdrawController: Manages a <em>single withdrawal</em> flow; created dynamically and destroyed when transaction finishes.</li>
 							</ul>
 						</li>
-						<li class="fragment">Architectural Value: Each transaction gets its <em>own</em> controller, state, and lifecycle, ensuring <em>no shared mutable state</em> between transactions.</li>
+						<li class="fragment">Each transaction gets its <em>own</em> controller, state, and lifecycle, ensuring a balance cannot accidentally be carried from one withdrawal into the next.</li>
 					</ul>
 				</section>
 
@@ -538,15 +521,11 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>When your ATM transaction is completed, you get a receipt printed out.</li>
 							<li>The Receipt is not a boundary object. It never touches anything external.</li>
-							<li>As you progress through the transation, we build up this entity object.</li>
 							<li>Its entire job is to accumulate and hold the meaningful data that represents a completed transaction.</li>
-							<li>That’s the hallmark of an entity object: it models something real and stateful within your business domain.</li>
 							<li>The Receipt entity carries the what.</li>
 							<li>The Printer and TransactionLog boundary objects handle the how of interacting with the outside world.</li>
 							<li>Neither needs to know anything about the other’s domain.</li>
-							<li>Also: The Entity object is simpler to grasp: it holds system information. But don't confuse it with a plain data structure. Your Account object doesn't just store a balance — it has a debit() method, a credit() method, validation logic. It's an object in the full OO sense.</li>
 						</ul>
 					</aside>
 					<h3>Entity Objects: Receipt Example</h3>
@@ -587,11 +566,15 @@
 					<aside class="notes">
 						<ul>
 							<li>Click into the diagram iframe to use Next and Back arrow buttons.</li>
-							<li>Cross-layer Controller arrows show relationships: Upward arrows to boundary objects controller commands, downward arrows to entity objects it reads or writes.</li>
-							<li>Solid arrows show associations, one object holds a long-term reference to another.</li>
-							<li>ATMController acts as central state machine, delegating to one of 5 specialized sub-controllers based on user input.</li>
-							<li>CashDispenser cannot write to Receipt; it would couple hardware abstraction to a persistence model. A change to the CashDispenser hardware would then require a change to the Receipt programming.</li>
-							<li>Every controller writes to Logger. This duplication is often refactored using a design pattern (like inheritance/abstract class), but it is explicit in BCE.</li>
+							<li>Cross-layer Controller arrows show relationships:</li>
+							<ul>
+								<li>Upward arrows to boundary objects it commands</li>
+								<li>Downward arrows to entity objects it reads or writes</li>
+							</ul>
+							<li>Solid arrows show associations (one object holds a long-term reference to another).</li>
+							<li>ATMController acts as central state machine, delegating to one of 5 specialized sub-controllers.</li>
+							<li>CashDispenser cannot write to Receipt; it would couple hardware abstraction to a persistence model.</li>
+							<li>Every controller writes to LogEntry. This duplication is often refactored using a design pattern (like inheritance/abstract class), but it is explicit in BCE.</li>
 						</ul>
 						
 					</aside>
@@ -607,11 +590,9 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Now that we know what the system does, and we have identified candidate objects, we need to design the classes for those objects.</li>
-							<li>Class diagrams model the static perspective of the system: What objects exist, what data do they hold, and what can they do?</li>
-							<li>Class diagrams map almost 1-to-1 with Java code.</li>
-							<li>Encapsulation is a core tenet of object-oriented design.</li>
-							<li>This means our attributes (the middle box) should almost always be marked with a minus sign for private, and our operations (the bottom box) with a plus sign for public.</li>
+							<li>We need to design the classes for the objects we have identified.</li>
+							<li>Class diagrams model the static perspective of the system: Objects, data they hold, what they can do</li>
+							<li>Encapsulation means our attributes should almost always be private and our operations public.</li>
 						</ul>
 					</aside>
 					<h3>Class Diagrams</h3>
@@ -636,11 +617,11 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Cat is an abstract class with private fields and public methods. It implements the Hunter interface.</li>
-							<li>Barn Cat is a class that inherits from Cat. It has an association guards Barn.</li>
+							<li>Cat is an abstract class that implements the Hunter interface.</li>
+							<li>Barn Cat inherits from Cat, with an association 'guards Barn'.</li>
+							<li>Lion also inherits from Cat, with an aggregation relationship to the Pride class (lions field, a list of Lion objects).</li>
 							<li>The inheritance lets us factor out the duplication of age and weight for Barn Cat and Lion.</li>
-							<li>Barn is a class with a composition relationship to the Stall class where one Barn contains zero to many Stalls.</li>
-							<li>Lion is a class that inherits from Cat with an aggregation relationship to the Pride class, seen in the lions field, which is a list of Lion objects.</li>
+							<li>Barn has a composition relationship to Stall (one Barn contains zero to many Stalls).</li>
 							<li>Color is an enumeration used in Barn.</li>
 						</ul>
 					</aside>
@@ -674,10 +655,7 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>If a Class Diagram is the architectural blueprint of a house, an Object Diagram is a photograph of a specific room on a Tuesday afternoon.</li>
-							<li>It shows us exactly what is happening in memory at runtime.</li>
-							<li>While you will draw Class Diagrams for almost every project, you only pull out Object Diagrams when you need to understand a very specific, complex state.</li>
-							<li>Data structures like linked lists, trees, or intricate design patterns.</li>
+							<li>If a Class Diagram is the blueprint of a house, an Object Diagram is a photo of a room on a Tuesday.</li>
 						</ul>
 					</aside>
 					<h3>Object Diagrams</h3>
@@ -703,12 +681,13 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Now we know what our system does (functional) and what objects are involved (static); finally, we explore modeling the dynamic perspective (how those objects interact over time).</li>
-							<li>Shows who talks to whom, in what order, what they say</li>
-							<li>Reads top to bottom, time flows downward</li>
-							<li>Lifelines are displayed below each participant, means object exists</li>
-							<li>Messages are shown between lifelines</li>
-							<li>Activation bars show when active, object currently doing work</li>
+							<li>We know what our system does (functional) and what objects are involved (static).</li>
+							<li>Now we explore the dynamic perspective (how objects interact over time).</li>
+							<li>Shows who talks to whom, in what order, what they say.</li>
+							<li>Reads top to bottom, time flows downward.</li>
+							<li>Lifelines are displayed below each participant, means object exists.</li>
+							<li>Messages are shown between lifelines.</li>
+							<li>Activation bars show when active, object currently doing work.</li>
 						</ul>
 					</aside>
 					<h3>Sequence Diagrams</h3>
@@ -730,7 +709,7 @@
 				<section class="left dense-slide">
 					<aside class="notes">
 						<ul>
-							<li>The sequence diagram further refines the behavior associated with a use case.</li>
+							<li>The sequence diagram refines a use case.</li>
 							<li>Messages and returns
 								<ul>
 									<li>Solid arrow is method call / message sent</li>
@@ -742,12 +721,10 @@
 									<li>Wrapped in a fragment box with alt (if/else), opt (optional, single if), loop (repeating interaction)</li>
 								</ul>
 							</li>
-							<li>To do a sequence diagram we need to have identified the use case, hopefully have considered an activity diagram for it, and begun our class diagram.</li>
-							<li>The "purpose" of the sequence diagram is to map high-level, domain-specific activities (use case's activity diagram) into the classes of our class structure.</li>
-							<li>So, this model affects ONE use case and MANY/ALL classes (just the ones we actually need, but there's no limit).</li>
+							<li>Before a sequence diagram, we need the use case, activity and class diagrams.</li>
+							<li>This model affects ONE use case and MANY classes.</li>
 							<li>This sequence diagram is for the Authentiate use case.</li>
-							<li>Notice that we are identifying some class/object methods that will become part of our solution! We can continue to refine our class diagram by adding this new information.</li>
-							<li>If finish lecture on time, allow students to begin work on Sequence Diagram assignment in Canvas course.</li>
+							<li>We are identifying some class methods that will become part of our solution. We can continue to refine our class diagram by adding this new information.</li>
 						</ul>
 					</aside>
 					<h3>Sequence Diagrams</h3>
@@ -763,15 +740,14 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>The activity diagram is a high-level, flow of activities perspective of a use-case functionality.</li>
-							<li>The sequence diagram is a temporal perspective showing interactions of any objects (classes) used to achieve a single use case.</li>
+							<li>The activity diagram is a high-level activity flow perspective of a use case.</li>
+							<li>The sequence diagram is a temporal perspective showing interactions of classes used in a single use case.</li>
 							<li>A state diagram is another approach for modeling the dynamic perspective.</li>
-							<li>The state diagram, in a way, is the inverse of the sequence diagram. It has no temporal emphasis and shows how a single object (class) changes state in response to requests that could be from many use cases.</li>
-							<li>A "movie" vs. the object diagram's "photograph"</li>
-							<li>Every state is a moment where the object is doing something or waiting</li>
-							<li>Rule: If it takes time → it's a state</li>
-							<li>The end state is optional because some objects never truly terminate (e.g. a running server)</li>
-							<li>Transitions are instantaneous, and usually occur based on specific conditions/events</li>
+							<li>The state diagram is kind of the inverse of the sequence diagram. It shows how a single object changes state in response to requests that could be from many use cases.</li>
+							<li>A "movie" vs. the object diagram's "photo".</li>
+							<li>Every state is a moment where the object is doing something or waiting.</li>
+							<li>The end state is optional because some objects never truly terminate (e.g. a running server).</li>
+							<li>Transitions are instantaneous, and usually occur based on specific conditions/events.</li>
 						</ul>
 					</aside>
 					<h3>State Diagrams</h3>
@@ -791,14 +767,6 @@
 				</section>
 
 				<section class="left">
-					<aside class="notes">
-						<ul>
-							<li>Inside each state are 3 hooks</li>
-							<li>Entry is like walking through a door (fires once)</li>
-							<li>Do is everything you do in the room</li>
-							<li>Exit fires the moment you leave</li>
-						</ul>
-					</aside>
 					<h3>Inside a State</h3>
 					<ul>
 						<li class="fragment">Name (required, descriptive)</li>
@@ -816,8 +784,7 @@
 				<section class="left dense-slide">
 					<aside class="notes">
 						<ul>
-							<li>As we just said a state diagram models state changes of a single object.</li>
-							<li>Let's revisit the Cat example we used (class and object diagrams) in the context of a smart pet monitoring app.</li>
+							<li>Revisit Cat example (class and object diagrams) in the context of a smart pet monitoring app.</li>
 							<li>It might need to:
 								<ul>
 									<li>Monitor Cat Activity → observes transitions between Sleeping, Playing, Eating</li>
@@ -825,7 +792,7 @@
 									<li>Send Owner Alert → fires when the Cat has been in a state too long (e.g., hasn't eaten)</li>
 								</ul>
 							</li>
-							<li>The state diagram becomes the answer to: "what does the Cat object need to track so the system can make these decisions?"</li>
+							<li>The state diagram answers "what does the Cat object need to track so the system can make these decisions?"</li>
 						</ul>
 					</aside>
 					<h3>State Diagrams</h3>
@@ -837,14 +804,19 @@
 					<div id="statediagram-caption" class="sr-only">This state diagram models the behavior of a cat using five distinct states: Eating, Hungry, Playing, Sleeping, and Playful. Each state describes what the cat is doing during that period, and labeled arrows between states represent the conditions or events that cause the cat to transition from one state to another. The start is triggered by the start of the day and moves to the Sleeping state. The Sleeping state has three internal actions. On entry, the cat lies down. While in the state, the cat snores. On exit, the cat opens its eyes. From the Sleeping state, the cat transitions to the Hungry state when it feels hungry, and it transitions to the Playful state when it is feeling playful. The Hungry state has two internal actions. On entry, the cat finds a human. While in the state, the cat meows. From the Hungry state, the cat transitions back to the Eating state when it is fed. The transition between Hungry and Eating is bidirectional, meaning a cat that is eating can run out of food and return to Hungry, and a cat that is Hungry can be fed and return to Eating. The Eating state has three internal actions. On entry, the cat purrs. While in the state, the cat meows. On exit, the cat licks its lips. From the Eating state, the cat can transition to three other states. If the cat runs out of food, it transitions to the Hungry state. If the cat becomes tired and full, it transitions to the Sleeping state. If the cat is full and feeling playful, it transitions to the Playful state. The Playful state has two internal actions. While in the state, the cat drags a toy to a human and meows. From the Playful state, the cat transitions to the Hungry state when it feels hungry, and it transitions to the Playing state when it no longer receives attention from a human. The Playing state has two internal actions. While in the state, the cat zooms around. On exit, the cat lies down. From the Playing state, the cat transitions to the Sleeping state when it becomes tired and full, it transitions to the Playful state when it receives attention from a human, and it transitions to the Hungry state when it feels hungry. The end state is transitioned to from the Sleeping state after 10pm.</div>
 				</section>
 
+				<section class="left">
+					<h3><i class="fa-solid fa-pencil"></i> State Diagram (10 minutes)</h3>
+					<ul>
+						<li>You are given the five states of an ATM system on the next slide.</li>
+						<li>Using your knowledge of how an ATM works, draw all transitions between states.</li>
+						<li>Label each arrow with the event or condition that triggers it. Include the starting point and any valid ending points.</li>
+					</ul>
+				</section>
+
 				<section class="left dense-slide">
 					<aside class="notes">
 						<ul>
-							<li>You are given the five states of an ATM system.</li>
-							<li>Using your knowledge of how an ATM works, draw all transitions between states.</li>
-							<li>Label each arrow with the event or condition that triggers it. Include the starting point and any valid ending points.</li>
 							<li>Solution in /Users/michellemelton/development/cs3667/cs3667-materials/uml/active-learning/state-diagram.png</li>
-							<li>If finish lecture on time, allow students to begin work on UML assignment in Canvas course.</li>
 						</ul>
 					</aside>
 					<h3><i class="fa-solid fa-pencil"></i> State Diagram (10 minutes)</h3>

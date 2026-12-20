@@ -118,7 +118,7 @@
     DepositSlot, and Printer. Control layer contains: ATMController,
     AuthController, WithdrawController, DepositController, TransferController,
     and BalanceController. Entity layer contains: Account, Receipt, Image,
-    and Logger. Two external actors, Customer and Bank, appear above the
+    and LogEntry. Two external actors, Customer and Bank, appear above the
     Boundary layer. Use the Next and Back buttons below the diagram to step
     through the withdraw cash use case interaction sequence.
   </desc>
@@ -244,7 +244,7 @@
   <text x="505" y="513" font-size="11" fill="#D09830" text-anchor="middle" dominant-baseline="central" font-weight="500">Image</text>
 
   <rect x="600" y="490" width="110" height="46" fill="#261500" stroke="#A07018" stroke-width="1" rx="4"/>
-  <text x="655" y="513" font-size="11" fill="#D09830" text-anchor="middle" dominant-baseline="central" font-weight="500">Logger</text>
+  <text x="655" y="513" font-size="11" fill="#D09830" text-anchor="middle" dominant-baseline="central" font-weight="500">LogEntry</text>
 
   <!-- =================== ARROWS =================== -->
   <!--
@@ -367,7 +367,7 @@
     <text class="ar-lbl" x="411" y="305">print()</text>
   </g>
 
-  <!-- a16: WithdrawController → Logger -->
+  <!-- a16: WithdrawController → LogEntry -->
   <g id="a16" class="ar" data-step="16">
     <line x1="335" y1="416" x2="602" y2="490" marker-end="url(#mh)"/>
     <rect class="ar-lbg" x="430" y="447" width="40" height="14" rx="2"/>
@@ -413,7 +413,7 @@ const STEPS = [
   "⑬ <b>WithdrawController</b> commands <b>CashDispenser</b> (Boundary) to release cash. Key point: <b>CashDispenser never touches Account directly</b>; the Control layer always mediates between Boundary and Entity.",
   "⑭ <b>WithdrawController</b> creates a <b>Receipt</b> entity (dashed «create» arrow). Only a Control object can create the receipt; hardware objects like CashDispenser and Printer cannot.",
   "⑮ <b>WithdrawController</b> sends the Receipt to <b>Printer</b> (Boundary). Printer reads from the Receipt but cannot create or modify it.",
-  "⑯ <b>WithdrawController</b> writes an audit entry to <b>Logger</b> (Entity). All 16 steps respected the three rules: Actors only touched Boundary, Boundary never touched Entity, and all business logic lived in the Control layer."
+  "⑯ <b>WithdrawController</b> writes an audit entry to <b>LogEntry</b> (Entity). All 16 steps respected the three rules: Actors only touched Boundary, Boundary never touched Entity, and all business logic lived in the Control layer."
 ];
 
 const TOTAL   = STEPS.length - 1;
