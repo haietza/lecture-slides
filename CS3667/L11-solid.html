@@ -32,10 +32,7 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Today is a short introduction.</li>
-							<li>You will not be tested on this, but you will hear these five words in internships and interviews.</li>
-							<li>You have already used four of the five ideas.</li>
-							<li>Every pattern we learned this semester works because of one of these principles.</li>
+							<li>Every pattern we learned this semester relies on one or more of these principles.</li>
 						</ul>
 					</aside>
 					<h3>Why Our Patterns Work</h3>
@@ -79,11 +76,8 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>When you added a new render behavior to StreamNet, did you open up MediaPlayer and edit it?</li>
-							<li>No. You wrote a new class and plugged it in. That is Open/Closed.</li>
-							<li>The working code stays closed, so you cannot break it, and the system is still open to new features.</li>
-							<li>You will also see this idea in Observer, where a new listener is just a new class that subscribes.</li>
-							<li>And in Command, where a new action is just a new command object.</li>
+							<li>To add a new render behavior to StreamNet, a new class was created.</li>
+							<li>The working code stays closed, so you cannot break it; the system is still open to new features.</li>
 						</ul>
 					</aside>
 					<h3><code>O</code>pen/Closed</h3>
@@ -121,7 +115,7 @@
 							// Safe: NoCommand can sit in any Command slot
 							public class NoCommand implements Command {
 								@Override
-								public void execute() { // intentionally does nothing }
+								public void execute() { } // intentionally does nothing
 							}
 						</code>
 					</pre>
@@ -130,28 +124,30 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>This is the one principle we did not need a pattern for this semester.</li>
-							<li>If an interface is so big that some classes fill in methods with empty bodies, the interface is asking too much.</li>
-							<li>Split it up so each class only promises what it can really do.</li>
+							<li>If undo goes into the Command interface, every command must implement it.</li>
+							<li>Add a Share button to the StreamNet remote that shares the current track with friends.</li>
+							<li>Once shared, StreamNet cannot take it back. ShareNowPlayingCommand would be stuck with an empty or fake undo method.</li>
+							<li>Split the interface: Every command can execute, but only commands that can really undo promise to.</li>
 						</ul>
 					</aside>
 					<h3><code>I</code>nterface Segregation</h3>
-					<ul>
+					<ul class="dense-slide">
 						<li class="fragment">Do not force a class to implement methods it <em>does not use</em></li>
-						<li class="fragment">Prefer several small interfaces over one large one</li>
-						<li class="fragment">Fix: Split it into <code>Playable</code> and <code>Subtitled</code>
-							<pre class="java">
-							<code data-trim data-id="code" data-line-numbers>
-								// Too big: an audio track has no subtitles
-								public interface Media {
-									void play();
-									String getSubtitles();
-								}
-							</code>
-						</pre>
-						</li>
+						<li class="fragment">Command Pattern from the StreamNet remote</li>
+						<li class="fragment">Only commands that can really undo should promise to</li>
 					</ul>
-					
+					<pre class="java fragment">
+						<code data-trim data-id="code" data-line-numbers>
+							// ShareNowPlayingCommand implements only Command
+							public interface Command {
+								void execute();
+							}
+
+							public interface Undoable extends Command {
+								void undo();
+							}
+						</code>
+					</pre>
 				</section>
 
 				<section class="left">
@@ -186,26 +182,51 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>The left column shows the clearest match.</li>
-							<li>The right column shows other patterns where the principle also applies.</li>
-							<li>Notice that a pattern can show more than one principle, and a principle can show up in more than one pattern.</li>
+							<li>A pattern can show more than one principle, and a principle can show up in more than one pattern.</li>
 							<li>A pattern is a proven solution you can copy</li>
 							<li>A principle is the reason the solution works</li>
 							<li>Principles help you decide when a pattern is the right tool</li>
+							<li>SRP</li>
+							<ul>
+								<li>Strategy: Each behavior class does one job. MediaPlayer no longer holds rendering logic.</li>
+								<li>Observer: Each observer handles its own display or logging. Subject only tracks state and notifies.</li>
+							</ul>
+							<li>OC</li>
+							<ul>
+								<li>Observer: New listener is a new class that subscribes. NowPlaying is not edited.</li>
+								<li>Command: New action is a new command class. Remote is not edited.</li>
+							</ul>
+							<li>LS</li>
+							<ul>
+								<li>Strategy: Any VideoRenderBehavior can be swapped in, MediaPlayer never checks which one it has.</li>
+								<li>Observer: NowPlaying calls update() on every observer without checking its type.</li>
+								<li>Command: Any Command fits any remote slot. NoCommand is one case of this.</li>
+							</ul>
+							<li>IS</li>
+							<ul>
+								<li>Observer and Command each use a one method interface (update, execute).</li>
+							</ul>
+							<li>DI</li>
+							<ul>
+								<li>Strategy: MediaPlayer depends on VideoRenderBehavior interface, not concrete renderer.</li>
+								<li>Command: Waitress depends on Order interface, never on the Cook.</li>
+							</ul>
 						</ul>
 					</aside>
 					<h3>Putting It All Together</h3>
 					<table class="dense-slide">
 						<thead>
-							<th scope="col">Principle</th>
-							<th scope="col">Pattern</th>
-							<th scope="col">Others that Apply</th>
+							<tr>
+								<th scope="col">Principle</th>
+								<th scope="col">Pattern</th>
+								<th scope="col">Others that Apply</th>
+							</tr>
 						</thead>
 						<tbody>
 							<tr class="fragment">
 								<td><em>Single Responsibility</em></td>
 								<td>Command</td>
-								<td>None this term</td>
+								<td>Strategy, Observer</td>
 							</tr>
 							<tr class="fragment">
 								<td><em>Open/Closed</em></td>
@@ -215,19 +236,18 @@
 							<tr class="fragment">
 								<td><em>Liskov Substitution</em></td>
 								<td>Null Object</td>
-								<td>None this term</td>
+								<td>Strategy, Observer, Command</td>
 							</tr>
 							<tr class="fragment">
 								<td><em>Interface Segregation</em></td>
-								<td>None this term</td>
-								<td>None this term</td>
+								<td>Command</td>
+								<td>Strategy, Observer</td>
 							</tr>
 							<tr class="fragment">
 								<td><em>Dependency Inversion</em></td>
 								<td>Observer</td>
 								<td>Strategy, Command</td>
 							</tr>
-						
 						</tbody>
 					</table>
 				</section>
@@ -235,18 +255,18 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
+							<li>Repo for in-class activity: https://github.com/appstate-cs-classroom-3667/mm-solid-active-learning</li>
 							<li>Each snippet has a problem that one of our patterns fixes.</li>
-							<li>Name the pattern, then name the principle.</li>
-							<li>Some snippets have more than one good answer, and that is fine. Just be ready to explain your choice.</li>
+							<li>Some snippets have more than one good answer, be able to explain your selection.</li>
 							<li>Solution in /Users/michellemelton/development/cs3667/cs3667-materials/solid/active-learning</li>
 						</ul>
 					</aside>
 					<h3><i class="fa-solid fa-pencil"></i> Principle Spotting (15 minutes)</h3>
 					<ul>
-						<li>Clone the solid-active-learning repository</li>
-						<li>Work in pairs</li>
-						<li>For each snippet, fill in the blank comment</li>
-						<li>Identify the pattern, the principle, and why</li>
+						<li>Clone the solid-active-learning repository.</li>
+						<li>Work in pairs.</li>
+						<li>For each snippet, fill in the blank comment.</li>
+						<li>Identify the pattern, the principle, and why.</li>
 					</ul>
 				</section>
 
