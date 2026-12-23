@@ -32,7 +32,7 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Unlike Strategy or Observer, Singleton is deceptively simple to state but can be tricky to implement correctly.</li>
+							<li>Singleton is simple to state but can be tricky to implement correctly.</li>
 						</ul>
 					</aside>
 					<h3>The Singleton Design Pattern</h3>
@@ -42,23 +42,19 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>The textbook's running example for this chapter is the Choc-O-Holic chocolate factory.</li>
-							<li>The chocolate boiler has three operations: fill(), boil(), and drain() — and each one has a guard condition, because doing them out of order is catastrophic.</li>
-							<li>You cannot fill an already-full boiler.</li>
-							<li>You cannot boil an empty one.</li>
-							<li>You cannot drain one that hasn't finished boiling.</li>
+							<li>The textbook example is the Choc-O-Holic factory.</li>
+							<li>11, 16, 21: The boiler has three operations, each one with a guard condition, because doing them out of order is catastrophic.</li>
 							<li>What happens if two ChocolateBoiler objects get loose in the same application?</li>
-							<li>Two independently-tracked boilers means two independent sets of empty/boiled flags — but they both control the same physical hardware.</li>
-							<li>One object might think the boiler is empty and call fill() while the real boiler — being managed by the other object — is mid-boil.</li>
-							<li>This is the entire motivation for Singleton: when there's exactly one real-world thing being represented, your code should guarantee exactly one object represents it.</li>
-							<li>Now, how do we get instances of classes?</li>
-							<li>Through the constructor — new ChocolateBoiler().</li>
-							<li>So if we need to guarantee only one instance ever exists, what do we need to control? The constructor itself.</li>
+							<li>Two independent sets of empty/boiled flags that control the same physical boiler.</li>
+							<li>One might think the boiler is empty and call fill() while the real boiler (being managed by the other object) is mid-boil.</li>
+							<li>Singleton: When there's one real-world thing, code should guarantee one object represents it.</li>
+							<li>How do we get instances of classes? Through the constructor.</li>
+							<li>To guarantee only one instance ever exists we need to control the constructor.</li>
 						</ul>
 					</aside>
 					<h3>The ChocolateBoiler Class</h3>
 					<pre class="java">
-						<code data-trim data-id="code" data-line-numbers>
+						<code class="dense-code" data-trim data-id="code" data-line-numbers="10-13|15-18|20-23">
 							public class ChocolateBoiler {
 								private boolean empty;
 								private boolean boiled;
@@ -67,7 +63,22 @@
 									empty = true;
 									boiled = false;
 								}
-								// ... fill(), boil(), drain(), isEmpty(), isBoiled()
+
+								public void fill() {
+									// To fill the boiler, it must be empty
+									if (isEmpty()) { ... }
+								}
+
+								public void drain() {
+									// To drain the boiler, it must be full and boiled
+									if (!isEmpty() && isBoiled()) { ... }
+								}
+
+								public void boil() {
+									// To boil the mixture, the boiler must be full and not boiled
+									if (!isEmpty() && !isBoiled()) { ... }
+								}
+								// ... isEmpty(), isBoiled()
 							}
 						</code>
 					</pre>
@@ -76,16 +87,15 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Let's build this exactly the way the book does, one constraint at a time.</li>
-							<li>First constraint: make the constructor private.</li>
-							<li>Done — now literally nobody outside the class, not even your Main class, can write new ChocolateBoiler().</li>
-							<li>But that immediately creates a problem: if nobody can call the constructor, how does anybody ever get a ChocolateBoiler to work with?</li>
+							<li>Make the constructor private.</li>
+							<li>Now nobody outside the class (not even Main) can create a ChocolateBoiler object.</li>
+							<li>But if nobody can call the constructor, how do we get a ChocolateBoiler to work with?</li>
 						</ul>
 					</aside>
 					<h3>Building the Classic Singleton</h3>
 					<pre class="java">
 						<code data-trim data-id="code" data-line-numbers="6">
-							// Step 1: lock the constructor
+							// Step 1: Lock the constructor
 							public class ChocolateBoiler {
 								private boolean empty;
 								private boolean boiled;
@@ -103,23 +113,19 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>The answer is the second constraint: a method inside the class can call a private constructor, because access modifiers are about what's visible from outside the class, not inside.</li>
-							<li>Line 14: So we write a public method, conventionally named getInstance(), that lives inside ChocolateBoiler and is the only code path that can ever call new ChocolateBoiler().</li>
+							<li>A method inside the class can call a private constructor.</li>
+							<li>14: We write a public getInstance() method inside ChocolateBoiler, the only path that can call new ChocolateBoiler().</li>
 							<li>Why must getInstance() be static?</li>
-							<li>Because to call a normal instance method, you need an object reference to call it on — someBoiler.getInstance().</li>
-							<li>But we don't have a ChocolateBoiler object yet; that's the whole problem we're solving.</li>
-							<li>static lets us call it directly on the class: ChocolateBoiler.getInstance(), with zero objects required up front.</li>
-							<li>The if-check inside getInstance() is what makes this lazy. The object is only created when it is needed.</li>
-							<li>Line 4: And the field uniqueInstance — that has to be static too, for a related reason.</li>
-							<li>getInstance() is a static method, and static methods cannot reference instance-level fields.</li>
-							<li>The book makes an important comparison I want you to hold onto: this is similar to a global variable, but better, because we additionally get to choose when the object gets created.</li>
-							<li>We'll discuss lazy-versus-eager initialization soon.</li>
+							<li>We might not have an object yet, static lets us call it on the class ChocolateBoiler.getInstance().</li>
+							<li>The if-check inside getInstance() makes this lazy. The object is only created when it is needed.</li>
+							<li>4: The field uniqueInstance has to be static too because static methods cannot reference instance-level fields.</li>
+							<li>Similar to a global variable, but better, because we choose when the object gets created.</li>
 						</ul>
 					</aside>
 					<h3>Building the Classic Singleton</h3>
 					<pre class="java">
 						<code class="dense-code" data-trim data-id="code" data-line-numbers="14-19|4">
-						// Step 2: but now NO class, including Main, can create one. We need an access point.
+						// Step 2: Now NO class, including Main, can create one. We need an access point.
 						// Methods INSIDE the class can call a private constructor.
 						public class ChocolateBoiler {
 							private static ChocolateBoiler uniqueInstance;   // static — class-level, not per-object
@@ -266,18 +272,12 @@
 						<ul>
 							<li>Despite implementing the classic Singleton correctly, ChocolateBoiler's fill() method somehow ran while a batch was already boiling.</li>
 							<li>How is that possible if getInstance() always returns the same object?</li>
-							<li>They'd just added multithreading optimizations to the boiler controller.</li>
-							<li>A thread is an independent path of execution inside a program, and Java lets several threads run at the same time so an application can do multiple tasks at once.
-							<li>Thread 1 enters getInstance(). It evaluates uniqueInstance == null as true, since nothing has been constructed yet.</li>
-							<li>Right at that moment, the scheduler pauses Thread 1, hands control to Thread 2.</li>
-							<li>Thread 2 now runs the exact same check. uniqueInstance is still null, because Thread 1 never got far enough to assign anything.</li>
-							<li>So Thread 2 also gets true, constructs a ChocolateBoiler, assigns it, and returns it.</li>
-							<li>Now Thread 1 resumes, but it already evaluated its null-check back at the start. It goes straight to construction and creates a second ChocolateBoiler.</li>
-							<li>Two threads now hold two different boiler objects, each independently tracking its own empty/boiled flags for the same physical hardware.</li>
-							<li>The single-threaded version of this code implicitly assumes that nothing else can run between the null-check and the assignment.</li>
+							<li>They'd just added multithreading.</li>
+							<li>A thread is an independent path of execution inside a program, and Java lets several threads run at the same time so an application can do multiple tasks at once.</li>
+							<li>The single-threaded version assumes nothing else can run between the null-check and the assignment.</li>
 							<li>That assumption is false the moment you have more than one thread.</li>
-							<li>And notice, from either thread's own point of view, nothing went wrong. The bug only exists in the interleaving between the two.</li>
-							<li>Any application server handling concurrent requests is exactly this situation, at scale, constantly. We need to fix it, and the book gives us three different ways to do it.</li>
+							<li>The bug only exists in the interleaving between the two threads.</li>
+							<li>The book gives us three different ways to fix it.</li>
 						</ul>
 					</aside>
 					<h3>The Multithreading Problem</h3>
@@ -314,15 +314,13 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Adding the synchronized keyword to the method signature guarantees mutual exclusion; only one thread can be executing inside getInstance() at any moment.</li>
-							<li>Go back to the race condition we just walked through: Thread One enters, the lock is acquired, and even if Thread One gets paused mid-method, it still holds the lock.</li>
-							<li>Thread Two tries to enter and simply cannot; it's blocked until Thread One finishes and releases the lock.</li>
-							<li>Synchronization is expensive (it can decrease performance by a factor of 100) and we only needed the protection during the very first call.</li>
-							<li>Every call after that, uniqueInstance is already set, the null-check will always be false, and yet we're still paying the synchronization tax on every single call forever.</li>
+							<li>Fix number one adds the synchronized keyword to guarantee only one thread can be executing getInstance() at a time.</li>
+							<li>If one thread gets paused mid-method, any other threads will be blocked until it finishes.</li>
+							<li>Synchronization is expensive (decreases performance by a factor of 100) and we only need it during the first call.</li>
 							<li>That's the motivation for Fix 2 and Fix 3.</li>
 						</ul>
 					</aside>
-					<h3>Fix 1: Synchronize getInstsance()</h3>
+					<h3>Fix 1: Synchronize getInstance()</h3>
 					<pre class="java">
 						<code class="dense-code" data-trim data-id="code" data-line-numbers="11-13">
 							public class ChocolateBoiler {
@@ -352,13 +350,11 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Fix number two sidesteps the whole problem differently: don't wait for the first call at all.</li>
-							<li>Construct the object the moment the class is loaded, as part of the field declaration itself.</li>
-							<li>The JVM's class-loading mechanism is single-threaded and happens before any of your application's own threads start running, so this is automatically thread-safe with zero synchronization code written by you.</li>
-							<li>Line 14: getInstance() shrinks down to a one-line return. No null check needed, because the field is never null after class loading completes.</li>
-							<li>The trade-off: This only makes sense if your application is always going to need the Singleton anyway, or if constructing it is cheap.</li>
-							<li>If construction is expensive (say it opens a file, allocates a large buffer, or sets up an expensive resource) and your application might never actually need it, you've just spent that cost for nothing.</li>
-							<li>For our chocolate boiler, this is a completely reasonable choice; the book confirms the factory always uses exactly one boiler regardless.</li>
+							<li>Fix number two constructs the object the moment the class is loaded.</li>
+							<li>The JVM's class-loading mechanism is single-threaded, so this is automatically thread-safe.</li>
+							<li>14: No null check needed, the field is never null after class loading.</li>
+							<li>Only makes sense if your application is always going to need the Singleton, or if constructing it is cheap.</li>
+							<li>If construction is expensive (say opens a file, allocates a large buffer) and you might never actually need it, you've spent that cost for nothing.</li>
 						</ul>
 					</aside>
 					<h3>Fix 2: Eager Initialization</h3>
@@ -388,15 +384,11 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Fix number three: Only pay the synchronization cost during the narrow window where the object might not exist yet, and skip it entirely afterward.</li>
-							<li>Line 14: The outer if is the fast path. Once uniqueInstance is set, every future call short-circuits past the synchronized block entirely — zero lock overhead, after the first successful construction.</li>
-							<li>Line 16: The inner if, inside the synchronized block, is the double-check tgives us thread safety.</li>
+							<li>Fix number three only pays the synchronization cost during the window where the object might not exist yet.</li>
+							<li>14: The outer if is the fast path. Once uniqueInstance is set, every future call short-circuits past the synchronized block.</li>
+							<li>16: The inner if, inside the synchronized block, is the double-check that gives us thread safety.</li>
 							<li>If two threads both pass the outer check before either one has constructed the object, only one of them will actually get the lock first.</li>
-							<li>That thread does the inner check, sees null, and constructs.</li>
-							<li>The second thread then enters the block, does its own inner check, sees the object is no longer null, and skips construction entirely.</li>
-							<li>The volatile keyword is not optional here. Without it, the JVM and CPU are permitted to reorder operations and cache field reads per-thread.</li>
-							<li>volatile forces every read and write of that field to go through main memory, guaranteeing visibility of the fully-constructed object across all threads.</li>
-							<li>Double-checked locking is correct in Java 5 and later. Earlier JVMs had a flaw in the memory model around volatile that made this implementation unreliable.</li>
+							<li>The volatile keyword is not optional, forces every read and write through main memory (not a cache), guaranteeing all threads see the full object.</li>
 						</ul>
 					</aside>
 					<h3>Fix 3: Double-Checked Locking</h3>
@@ -417,7 +409,7 @@
 								public static ChocolateBoiler getInstance() {
 									if (uniqueInstance == null) {  // Check 1 — no lock yet
 										synchronized (ChocolateBoiler.class) {
-											if (uniqueInstance == null) {. // Check 2 — inside the lock
+											if (uniqueInstance == null) { // Check 2 — inside the lock
 												uniqueInstance = new ChocolateBoiler();
 											}
 										}
@@ -433,14 +425,7 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>None of these fixes are "the best" in some absolute sense.</li>
-							<li>They each need to be evaluated against the specific object being protected.</li>
-							<li>It is an engineering judgement; the right fix depends on two questions.</li>
-							<li>How expensive is construction?</li>
-							<li>How often is getInstance() called?</li>
-							<li>An object that's cheap to build and always needed → eager.</li>
-							<li>An object whose getInstance() is called rarely → synchronized is fine, the overhead barely matters.</li>
-							<li>An object that's expensive to build and called extremely frequently → double-checked locking earns its complexity.</li>
+							<li>Which fix to use is an engineering judgement.</li>
 						</ul>
 					</aside>
 					<h3>Choosing a Fix</h3>
@@ -456,14 +441,13 @@
 						<ul>
 							<li>Starter code in https://github.com/appstate-cs-classroom-3667/mm-singleton-active-learning</li>
 							<li>Solution in /Users/michellemelton/development/cs3667/cs3667-materials/singleton/active-learning/ChocolateBoilderVariants.java</li>
-							<li>You just practiced all three fixes on the book's own example. Your assignment applies these same three strategies to real classes in your StreamNet project.</li>
 						</ul>
 					</aside>
 					<h3><i class="fa-solid fa-pencil"></i> Thread-Safety Fixes (15 minutes)</h3>
 					<ul>
 						<li>Clone the singleton-activity repo on the course VM.</li>
 						<li>Work with a partner to implement all three thread-safety fixes.</li>
-						<li>Partner A codes, Partner B reviews; swap roles partway through.</li>
+						<li>Partner A codes, Partner B reviews. Swap roles partway through.</li>
 						<li>Implement three inner static classes using the starter code from the GitHub repository.</li>
 					</ul>
 				</section>
