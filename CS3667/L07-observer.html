@@ -61,11 +61,8 @@
 					<aside class="notes">
 						<ul>
 							<li>Tightly coupled, WeatherData knows every display by name.</li>
-							<li>Look at this method — measurementsChanged().</li>
-							<li>Every time the product team wants a new display, a developer has to open this file, add a new variable reference, and add another line.</li>
-							<li>That's a modification to tested, working code every single time.</li>
-							<li>And if they want to remove a display at runtime — say, turn off the TV overlay after midnight — there's no mechanism for that.</li>
-							<li>They'd have to null-check or recompile. That's not design, that's a patch.</li>    
+							<li>Every new display means a new variable reference has to be added to this file.</li>
+							<li>That's a modification to tested, working code every time.</li>    
 						</ul>
 					</aside>
 					<h3>First Attempt</h3>
@@ -90,8 +87,8 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>The textbook is blunt about it: we're coding to concrete implementations, and we have no way to add or remove display elements at runtime without altering this code.</li>
-							<li>Those are some of the problems the Observer pattern solves.</li>
+							<li>No way to add or remove display elements at runtime without altering this code.</li>
+							<li>Observer pattern solves this problem.</li>
 						</ul>
 					</aside>
 					<h3>Violation 1</h3>
@@ -125,8 +122,8 @@
 					<h3>Violation 4</h3>
 					<p class="fragment"><em>Failure to encapsulate what varies</em></p>
 					<ul>
-						<li class="fragment">The set of displays is exactly the thing that <em>changes most often</em>; product teams add and remove them constantly.</li>
-						<li class="fragment">It is not <em>encapsulated</em> at all; it's hardwired into the method body.</li>
+						<li class="fragment">The set of displays is exactly the thing that <em>changes most often</em> (product teams add and remove them constantly).</li>
+						<li class="fragment">It is not <em>encapsulated</em> at all. It's hardwired into the method body.</li>
 					</ul>
 				</section>
 
@@ -136,7 +133,7 @@
 					<ul class="dense-slide">
 						<li class="fragment">WeatherData is <em>tightly coupled</em> to its displays.</li>
 						<li class="fragment">It knows their class names, instantiates them directly, and calls them by name.</li>
-						<li class="fragment">A <em>loosely coupled</em> design would mean WeatherData knows as little as possible about whoever is listening; ideally nothing beyond the fact that they respond to a single method call.</li>
+						<li class="fragment">A <em>loosely coupled</em> design means WeatherData knows as little as possible about its displays (only a single method call).</li>
 					</ul>
 				</section>
 
@@ -156,7 +153,7 @@
 								<li class="fragment">Any observer's <em>class name</em></li>
 								<li class="fragment">What any observer does in <code>update()</code></li>
 								<li class="fragment"><em>How many</em> observers there are</li>
-								<li class="fragment">Whether a given observer was <em>added</em> at startup or three sprints ago</li>
+								<li class="fragment">When a given observer was <em>added</em></li>
 							</ul>
 						</li>
 					</ul>
@@ -165,10 +162,10 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Easy name to remember — we need to observe something, so we use the Observer pattern.</li>
-							<li>No tight coupling: Subject knows only that observers have an update() method, Subject and observer hierarchies are independently changeable and independently reusable</li>
-							<li>Multiple reactors without changing data-holder: A new Observer type can be added without touching Subject code</li>
-							<li>Reactors can register/de at runtime: Observers can come and go at runtime without the Subject caring</li>
+							<li>To observe something, we use the Observer pattern</li>
+							<li>Subject knows only that observers have an update() method</li>
+							<li>A new Observer type can be added without touching Subject code</li>
+							<li>Observers can come and go at runtime without the Subject caring</li>
 						</ul>
 					</aside>
 					<h3>Observer Rundown: What We Need</h3>
@@ -185,8 +182,7 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Before I show you the structure, I want you to feel the newspaper analogy. Think about how a print subscription works.</li>
-							<li>Key property: The publisher doesn't know anything about individual subscribers.</li>
+							<li>The publisher doesn't know anything about individual subscribers.</li>
 							<li>It just maintains a list and delivers to everyone on it.</li>
 							<li>Subscribers can join or leave at any time without the publisher caring.</li>
 						</ul>
@@ -251,7 +247,6 @@
 							<li>A list?</li>
 							<li>A common method?</li>
 							<li>Register at runtime?</li>
-							<li>Let's look at the formal structure that addresses this redesign.</li>
 						</ul>
 					</aside>
 					<h3>Redesign</h3>
@@ -272,8 +267,12 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>The UML gives us two parallel hierarchies — Subject on the left, Observer on the right — connected only through interfaces.</li>
-							<li>As long as both sides honor the interface contracts, they work together. That's loose coupling delivering what it promised.</li> 
+							<li>Subject on the left, Observer on the right, connected only through interfaces (loose coupling).</li>
+							<li>What changes do we make to implement a new display?</li>
+							<ul>
+								<li>New display class implementing Observer.</li>
+								<li>call weatherData.registerObserver(yourNewDisplay), even at runtime.</li>
+							</ul>
 						</ul>
 					</aside>
 					<h3>Observer Design Pattern</h3>
@@ -291,12 +290,11 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Line 21: Look at notifyObservers(). It loops over a List&lt;Observer&gt;.</li>
-							<li>It does not call currentConditionsDisplay.update(), it calls o.update().</li>
-							<li>The concrete type behind that reference could be a CurrentConditionsDisplay, a StatisticsDisplay, a HeatIndexDisplay we haven't written yet, or a test spy we only use in unit tests.</li>
-							<li>The Subject has no idea and doesn't need to. That's polymorphism doing exactly its job.</li>
-							<li>Line 27: Now look at measurementsChanged(). It went from three hardwired display calls to one call to notifyObservers().</li>
-							<li>WeatherData no longer names a single display class.</li>
+							<li>21: notifyObservers() loops over a List&lt;Observer&gt;.</li>
+							<li>It calls o.update() (not currentConditionsDisplay.update().</li>
+							<li>Subject doesn't know concrete type behind the reference.</li>
+							<li>It could be a CurrentConditionsDisplay, one we haven't written yet, or a spy in a unit test.</li>
+							<li>27: measurementsChanged() went from three hardwired display calls to one call to notifyObservers().</li>
 						</ul>
 					</aside>
 					<h3>WeatherData + Observer</h3>
@@ -346,24 +344,6 @@
 							}
 						</code>
 					</pre>
-				</section>
-
-				<section class="left">
-					<aside class="notes">
-						<ul>
-							<li>The SOLID connections are worth naming.</li>
-							<li>Think about adding a new display. You write a class, implement Observer, call weatherData.registerObserver(yourNewDisplay) from anywhere in the codebase — even at runtime. Zero existing files change.</li>
-							<li>Compare that to the broken version where you had to open measurementsChanged() every single time.</li>
-							<li>This is the Open/Closed Principle in practice: open for extension, closed for modification.</li>	
-							<li>Both sides depend on abstractions. Neither imports the other's concrete class. That's Dependency Inversion.</li>
-							<li>These aren't incidental properties of the pattern; they're the direct result of the loose coupling principle applied consistently.</li>
-						</ul>
-					</aside>
-					<h3>SOLID Connections</h3>
-					<ul>
-						<li class="fragment">Open/Closed Principle: WeatherData is <em>open for extension</em> (add displays) without modification.</li>
-						<li class="fragment">Dependency Inversion: Both sides <em>depend on abstractions</em> (Subject, Observer interfaces), neither depends on the other's concrete class.</li>
-					</ul>
 				</section>
 
 				<section class="left">
@@ -422,12 +402,10 @@
 
 				<section class="left">
 					<h3>Push vs. Pull</h3>
+					<p class="fragment">How does the Observer get the data it needs after <code>update()</code> fires?</p>
 					<ul>
-						<li class="fragment">The Observer pattern leaves one key implementation detail open: How does the Observer get the data it needs after <code>update()</code> fires?
-						<ul>
-							<li class="fragment"><em>Push</em> Model: The Subject <em>sends data</em> as parameters of <code>update()</code>.</li>
-							<li class="fragment"><em>Pull</em> Model: The Subject sends only a <em>notification</em> signal. Observers <em>pull</em> what they need.</li>
-						</ul></li>
+						<li class="fragment"><em>Push</em> Model: The Subject <em>sends data</em> as parameters of <code>update()</code>.</li>
+						<li class="fragment"><em>Pull</em> Model: The Subject sends only a <em>notification</em> signal. Observers <em>pull</em> what they need.</li>
 					</ul>
 				</section>
 
@@ -453,18 +431,23 @@
 					<h3>Push Model</h3>
 					<ul class="dense-slide">
 						<li class="fragment">Advantage: Observers don't need a reference back to the Subject.</li>
-						<li class="fragment">Problem: The Subject <em>sends the same data to all Observers</em>. When WeatherData adds <code>windSpeed</code>:
+						<li class="fragment">Cost: The Subject <em>sends the same data to all Observers</em>. When WeatherData adds <code>windSpeed</code>:
 							<ul>
 								<li class="fragment">Every Observer implementation must <em>update</em> its <code>update()</code> signature.</li>
 								<li class="fragment">Every concrete class must add the parameter even if it <em>never uses it</em>.</li>
 								<li class="fragment">That is a <em>cascading edit</em> across every Observer in the codebase.</li>
 							</ul>
 						</li>
-						<li class="fragment">Best When: All observers need the <em>same</em> small data set.</li>
+						<li class="fragment">Best: When all observers need the <em>same</em> small data set.</li>
 					</ul>
 				</section>
 
 				<section class="left">
+					<aside class="notes">
+						<ul>
+							<li>update() is a signal that something changed.</li>
+						</ul>
+					</aside>
 					<h3>Pull Model</h3>
 					<pre class="java">
 						<code data-trim data-id="code" data-line-numbers>
@@ -483,6 +466,11 @@
 				</section>
 
 				<section class="left">
+					<aside class="notes">
+						<ul>
+							<li>Each Observer calls the getters it cares about in update().</li>
+						</ul>
+					</aside>
 					<h3>Pull Model</h3>
 					<pre class="java">
 						<code data-trim data-id="code" data-line-numbers>
@@ -504,14 +492,7 @@
 					<aside class="notes">
 						<ul>
 							<li>The push/pull question is where pattern knowledge becomes engineering judgment.</li>
-							<li>Push feels simpler — you pass the data right in the update() call.</li>
-							<li>But changing fields in the Subject means you have to change every Observer class in the codebase, even the ones that never use those fields.</li>
-							<li>The pull model avoides that situation. The interface stays stable.</li>
-							<li>update() is a signal that something changed.</li>
-							<li>Each Observer calls the getters it cares about.</li>
-							<li>A change to the fields in the Subject only involves adding a getter. Only the Observers that need it will ever call it.</li>
-							<li>The cost is the back reference to the Subject (so Observer can call those getters).</li>
-							<li>A mild increase in coupling at the concrete level in exchange for a stable interface contract.</li>
+							<li>The reference back to the subject is a mild increase in coupling, in exchange for a stable interface contract.</li>
 							<li>That trade is almost always worth it.</li>
 						</ul>
 					</aside>
@@ -522,7 +503,7 @@
 								<li class="fragment">The Observer interface <em>never changes</em>. No cascading edits.</li>
 							</ul></li>
 						<li class="fragment">Cost: Each Observer must hold a reference back to the Subject.</li>
-						<li class="fragment">Best When: Observers <em>vary</em> in what they need.</li>
+						<li class="fragment">Best: When Observers <em>vary</em> in what they need.</li>
 					</ul>
 				</section>
 
@@ -535,19 +516,15 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>The deprecation of java.util.Observable is a clean lesson in why we design to interfaces — and it directly reinforces the loose coupling principle.</li>
-							<li>The designers of Java made Observable a class.</li>
-							<li>That single decision meant any Subject had to use its one inheritance slot to extend it.</li>
-							<li>If your domain object already extended something — which is common — you were out of options.</li>
-							<li>The lesson generalizes: when you're designing a base abstraction, prefer interfaces over classes wherever possible.</li>
-							<li>It's the same reasoning that makes our custom Subject and Observer interfaces better than what Java shipped.</li>  
+							<li>The lesson: When you're designing a base abstraction, prefer interfaces over classes wherever possible.</li>
+							<li>It's what makes our custom Subject and Observer interfaces better than what Java shipped.</li>  
 						</ul>
 					</aside>
 					<h3>Java's Built-In Observer Support</h3>
 					<ul>
 						<li class="fragment"><code>Observable</code> was a <em>class</em>, not an interface.</li>
 						<li class="fragment">Java permits only <em>single inheritance</em> of classes.</li>
-						<li class="fragment">Any class wanting to be a Subject had to extend Observable, consuming its <em>one inheritance slot</em>.</li>
+						<li class="fragment">Any Subject class had to extend Observable, consuming its <em>one inheritance slot</em>.</li>
 						<li class="fragment">If your domain model <em>already needed to extend</em> something else, you were stuck.</li>
 						<li class="fragment">You will encounter <code>java.util.Observable</code> in legacy codebases. Know what it is and why it was replaced.</li>
 					</ul>
@@ -574,7 +551,7 @@
 							<ul>
 								<li><code>ProgressBarDisplay</code> shows the current clip's title and a progress bar; resets when the clip changes.</li>
 								<li><code>UpNextPanel</code> shows the next recommended clip; recomputes when the current clip changes.</li>
-								<li><code>PlaybackAnalyticsTracker</code> logs when each clip starts playing; only active for authenticated users (may need to be added/removed at login/logout).</li>
+								<li><code>PlaybackAnalyticsTracker</code> logs when each clip starts playing; only active for authenticated users (added/removed at login/logout).</li>
 							</ul>
 						</li>
 						<li>Work in groups of 3-4 to answer the following design questions.</li>
@@ -584,13 +561,21 @@
 				<section class="left">
 					<h3><i class="fa-solid fa-pencil"></i> NowPlaying (15 minutes)</h3>
 					<p>Question 1: <em>Subject identification</em></p>
-					<p>What class is the Subject? What is the state field (or fields) that changes? Write a one-sentence description of the Subject's responsibility in this system.</p>
+					<ul>
+						<li>What class is the Subject?</li>
+						<li>What is/are the state field(s) that change(s)?</li>
+						<li>Write a one-sentence description of the Subject's responsibility in this system.</li>
+					</ul>
 				</section>
 
 				<section class="left">
 					<h3><i class="fa-solid fa-pencil"></i> NowPlaying (15 minutes)</h3>
 					<p>Question 2: <em>Observer identification</em></p>
-					<p>For each of the three consumers listed, confirm or deny that it is a good Observer. For any you deny, explain why. For those you confirm, describe in one sentence what it does in <code>update()</code>.</p>
+					<ul>
+						<li>For each of the three consumers listed, confirm or deny that it is a good Observer.</li>
+						<li>For any you deny, explain why.</li>
+						<li>For those you confirm, describe in one sentence what it does in <code>update()</code>.</li>
+					</ul>
 				</section>
 
 				<section class="left">
