@@ -32,9 +32,7 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Here's our destination.</li>
-							<li>By the end of next class, you'll be able to say exactly what this definition means in code — and you'll have deployed it into a codebase you already know.</li>
-							<li>For now, just let it land. We'll earn this definition by working through the problem that made it necessary.</li> 
+							<li>We'll learn this definition by working through the problem that made it necessary.</li> 
 						</ul>
 					</aside>
 					<h3>The Strategy Design Pattern</h3>
@@ -49,10 +47,10 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>This is the classic OOP setup you've seen before.</li>
-							<li>We have a Duck superclass that handles the shared behavior.</li>
-							<li>Subclasses inherit everything and just override display() to look different. Elegant. Works great. The team is happy.</li>
-							<li>Notice: fly() is in the superclass. That means every duck — every single concrete Duck subclass — inherits the exact same flying behavior.</li>
+							<li>This is the classic OOP setup.</li>
+							<li>A Duck superclass handles the shared behavior.</li>
+							<li>Subclasses inherit everything and just override display() to look different.</li>
+							<li>Notice fly() is in the superclass. Every concrete Duck subclass inherits the same flying behavior.</li>
 							<li>At the time this code was written, that seemed fine. All ducks fly, right?</li>
 						</ul>
 					</aside>
@@ -71,11 +69,12 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Someone on another team, quite reasonably, adds a RubberDuck class. It extends Duck. It inherits fly(). And now rubber ducks are zooming across the screen.</li>
-							<li>No bug in any single method. No compiler warning, only discovered at runtime. This is a design defect — a problem baked into the structure of the code.</li>
-							<li>In production software, this exact kind of inheritance-driven surprise causes real failures.</li>
-							<li>Think about what happens in a banking system when a new Account subclass inherits a chargeOverdraftFee() method it should never execute.</li>
-							<li>The lesson: We didn't anticipate this use of our code. Our design "broke" because inheritance tied all subclasses to one implementation of fly().</li>
+							<li>A RubberDuck class is added. It extends Duck and inherits fly(), but RubberDucks shouldn't fly.</li>
+							<li>No compiler warning, only discovered at runtime. This is a design defect.</li>
+							<li>We didn't anticipate this use of our code. Our design "broke" because inheritance tied all subclasses to one implementation of fly().</li>
+							<li>In production software, this surprise causes real failures.</li>
+							<li>A banking system where a new LoanAccount subclass inherits a payInterest() method.</li>
+							<li>Interest would be paid to a customer who owes the bank money.</li>
 						</ul>
 					</aside>
 					<h3>All Is Fine... Until It's Not</h3>
@@ -97,23 +96,13 @@
 						<li class="fragment">But...
 							<ul>
 								<li class="fragment">We can’t anticipate <em>every</em> possible thing.</li>
-								<li class="fragment">We shouldn’t add <em>unneeded complexity.</em>
-									<ul>
-										<li class="fragment">YAGNI: You Aren’t Gonna Need It</li>
-									</ul>
-								</li>
+								<li class="fragment">We shouldn’t add <em>unneeded complexity</em> (YAGNI: You Aren’t Gonna Need It).</li>
 							</ul>
 						</li>
 					</ul>
 				</section>
 
 				<section class="left">
-					<aside class="notes">
-						<ul>
-							<li>We hadn’t thought about this contingency</li>
-							<li>It’s okay though: We “embrace change”</li>
-						</ul>
-					</aside>
 					<h3>We Embrace Change</h3>
 					<ul>
 						<li class="fragment"><code>RubberDuck</code> subclass wants to <code>fly()</code> in a different way.</li>
@@ -125,10 +114,10 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Three options, all inadequate. We will walk through each one.</li>
-							<li>Option 1 is an empty override. Seems harmless, but imagine you have 40 duck subclasses over two years.</li>
-							<li>Someone adds DecoyDuck. Should it fly? Probably not. Do they remember to override fly() with an empty body? Maybe. One missed override and production is broken.</li>
-							<li>And this approach also violates what I'd call the contract of the superclass — if Duck declares fly(), callers expect it to do something.</li>
+							<li>Option 1 is an empty override.</li>
+							<li>This approach violates the contract of the superclass</li>
+							<li>If Duck declares fly(), callers expect it to do something.</li>
+							<li>One missed override and production is broken.</li>
 						</ul>
 					</aside>
 					<h3>Option 1: Override fly() with an empty method</h3>
@@ -141,16 +130,15 @@
 					</pre>
 					<ul>
 						<li class="fragment">Empty methods are a <em>code smell</em>; they make a promise they don't keep.</li>
-						<li class="fragment"><em>Every</em> new non-flying subclass must remember to override. You will miss one.</li>
+						<li class="fragment"><em>Every</em> new non-flying subclass must remember to override.</li>
 					</ul>
 				</section>
 
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Java 8 default interface methods make this option even more tempting.</li>
-							<li>But if 30 of your 40 duck subclasses fly the normal way, and you change the normal flying logic, you just created 30 files to touch.</li>
-							<li>Duplication is always a maintenance liability.</li>	  
+							<li>If most duck subclasses fly the normal way, changing that logic means a changing each of those files.</li>
+							<li>Duplication is a maintenance liability.</li>	  
 						</ul>
 					</aside>
 					<h3>Option 2: Pull fly() into a Flyable interface</h3>
@@ -171,10 +159,11 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Option 3 is the big if-else. Duck.java becomes a graveyard for every flying implementation anyone ever invents.</li>
-							<li>The class grows without limit. Every change requires touching it. This is the opposite of scalable design (open-closed principle states that software entities should be open for extension, but closed for modification).</li>
-							<li>None of these work. Which tells us: the problem is deeper than the solutions we've tried.</li>
-							<li>The root issue is that fly() — a behavior that varies — is trapped inside the class hierarchy.</li>
+							<li>Option 3 is the big if-else.</li>
+							<li>But every change requires touching this class.</li>
+							<li>This is the opposite of scalable design (open-closed principle states that software entities should be open for extension, but closed for modification).</li>
+							<li>None of these options work.</li>
+							<li>The root issue is that fly() (a behavior that varies) is trapped inside the class hierarchy.</li>
 							<li>Let's look at the design principle that names this problem and its fix.</li>
 						</ul>
 					</aside>
@@ -199,14 +188,14 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>This is the foundational insight: find what varies, pull it out, give it its own home.</li>
-							<li>For us: fly() implementations are the thing that varies. So we're going to extract them.</li>
+							<li>Find what varies, pull it out, give it its own home.</li>
+							<li>fly() implementations are the thing that varies. So we're going to extract them.</li>
 						</ul>
 					</aside>
 					<h3>Design Principle 1: Encapsulate What Varies</h3>
 					<blockquote class="fragment">Identify the aspects of your application that <em>vary</em> and <em>separate</em> them from what stays the same.</blockquote>
 					<ul class="dense-slide">
-						<li class="fragment"><strong>What stays the same:</strong> A Duck is a Duck. It quacks, swims, displays. That's <em>stable</em>.</li>
+						<li class="fragment"><strong>What stays the same:</strong> A Duck swims and displays. That's <em>stable</em>.</li>
 						<li class="fragment"><strong>What varies:</strong> How a duck flies. Multiple implementations needed, <em>more will come</em>.</li>
 						<li class="fragment"><strong>The fix:</strong> Don't put varying behavior inside the class hierarchy. <em>Encapsulate</em> it separately.</li>
 					</ul>
@@ -216,8 +205,8 @@
 					<aside class="notes">
 						<ul>
 							<li>We define a FlyBehavior interface.</li>
-							<li>We create separate classes — FlyWithWings, NoFly, FlySlow, FlyRocketPowered — each implementing that interface in its own way.</li>
-							<li>Now Duck doesn't own the flying algorithm at all. It just references something that knows how to fly.</li>
+							<li>We create separate classes that implement the interface its own way.</li>
+							<li>Duck doesn't own the flying algorithm, it references something that knows how to fly.</li>
 						</ul>
 					</aside>
 					<h3>Design Principle 1: Encapsulate What Varies</h3>
@@ -233,27 +222,19 @@
 				</section>
 
 				<section class="left">
-					<aside class="notes">
-						<ul>
-							<li>We are un-doing the inheritance of fly().</li>
-							<li>Instead of Duck being a flyer, Duck has a flying behavior. That's composition.</li>
-						</ul>
-					</aside>
 					<h3>Design Principle 2: Favor Composition Over Inheritance</h3>
-					<blockquote class="fragment"><em>HAS-A</em> can be better than IS-A.</blockquote>
 					<ul>
-						<li class="fragment">Inheritance → IS-A relationship → tight coupling, <em>fixed</em> at compile time</li>
-						<li class="fragment">Composition → HAS-A relationship → loose coupling, can <em>change</em> at runtime</li>
+						<li class="fragment">Inheritance (<em>IS-A</em> relationship) → tight coupling, <em>fixed</em> at compile time.</li>
+						<li class="fragment">Composition (<em>HAS-A</em> relationship) → loose coupling, can <em>change</em> at runtime.</li>
+						<li class="fragment"><em>HAS-A</em> can be better than IS-A.</li>
+						<li class="fragment">Instead of Duck being a flyer, Duck has a flying behavior. That's <em>composition</em>.</li>
 					</ul>
 				</section>
 
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Because myWayToFly is a field — a reference — its value can be assigned at construction time and even changed later at runtime.</li>
-							<li>The class hierarchy is fixed when the code compiles. A composition field is flexible the entire time the program runs.</li>
-							<li>This is a hard shift if you've been writing OOP code for a while. The instinct is always "add a subclass."</li>
-							<li>The Strategy pattern trains you out of that instinct for behaviors that vary.</li>
+							<li>myWayToFly is a field (a reference) so its value can be assigned at construction and changed later at runtime.</li>
 						</ul>
 					</aside>
 					<h3>Design Principle 2: Favor Composition Over Inheritance</h3>
@@ -269,20 +250,15 @@
 							}
 						</code>
 					</pre>
-					<ul>
-						<li class="fragment">Duck doesn't know how flying works. It <em>delegates</em> to whatever <code>myWayToFly</code> is holding.</li>
-					</ul>
+					<p class="fragment">Duck doesn't know how flying works. It <em>delegates</em> to whatever <code>myWayToFly</code> is holding.</p>
 				</section>
 
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>This one sounds obvious, but it has a common misconception attached to it.</li>
 							<li>"Program to an interface" does not specifically mean "use the Java interface keyword."</li>
-							<li>Head First is explicit about this: what it means is "program to a supertype."</li>
-							<li>If FlyBehavior were an abstract class instead of an interface, this principle would be just as satisfied.</li>
-							<li>The point is the declared type of the field. If that field is declared as FlyBehavior, the Duck has no dependency on FlyWithWings or NoFly specifically.</li>
-							<li>It only knows the contract. That's what makes the whole thing swappable.</li>
+							<li>It means "program to a supertype."</li>
+							<li>FlyBehavior could be an abstract class instead of an interface.</li>
 						</ul>
 					</aside>
 					<h3>Design Principle 3: Program to Interfaces, Not Implementations</h3>
@@ -295,7 +271,7 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>The point is the declared type of the field. If that field is declared as FlyBehavior, the Duck has no dependency on FlyWithWings or NoFly specifically.</li>
+							<li>If the field is declared as FlyBehavior, Duck has no dependency on FlyWithWings or NoFly specifically.</li>
 							<li>It only knows the contract. That's what makes the whole thing swappable.</li>
 						</ul>
 					</aside>
@@ -316,14 +292,9 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>We've earned the definition now. Let's map it back to what we just built.</li>
-							<li>"Family of algorithms" — that's our FlyBehavior implementations.</li>
-							<li>"Encapsulates each one" — each lives in its own class.</li>
-							<li>"Makes them interchangeable" — they all satisfy the same interface, so the Context doesn't care which one is loaded.</li>
-							<li>"Algorithm varies independently from clients" — Duck has zero lines to change when someone adds FlyRocketPowered.</li>
-							<li>When you name a pattern in a design conversation, you're communicating a whole package of decisions at once.</li>
-							<li>"We use Strategy for the payment processor" tells your teammates: there's a Context, a family of interchangeable algorithms, runtime swapping is supported, and the Context is closed for modification.</li>
-							<li>Four architectural facts in four words. That's the value of learning the vocabulary, not just the structure.</li>
+							<li>Let's map the pattern definition back to what we built.</li>
+							<li>"Family of algorithms" = our FlyBehavior implementations.</li>
+							<li>"Makes them interchangeable" = they all satisfy the same interface, the Context doesn't care which one is loaded.</li>
 						</ul>
 					</aside>
 					<h3>The Strategy Pattern Defined</h3>
@@ -347,7 +318,7 @@
 							</tr>
 							<tr class="fragment">
 								<td><em>algorithm varies independently from clients</em></td>
-								<td>Duck changes zero lines when a new flying style is added</td>
+								<td>Duck doesn't change when a new flying style is added</td>
 							</tr>
 						</tbody>
 					</table> 
@@ -357,12 +328,11 @@
 					<aside class="notes">
 						<ul>
 							<li>Here's the fully assembled design.</li>
-							<li>Notice what Duck's fly() method contains: exactly one line — myWayToFly.fly().</li>
-							<li>It doesn't know how flying works. It delegates to whatever concrete behavior is stored in that field. That's delegation.</li>
+							<li>Duck's fly() method contains exactly one line.</li>
+							<li>It doesn't know how flying works. It delegates to whatever concrete behavior is stored in that field.</li>
 						</ul>
 					</aside>
 					<h3>Putting It All Together</h3>
-					
 					<pre class="java fragment">
 						<code data-trim data-id="code" data-line-numbers>
 							class Duck {
@@ -383,10 +353,14 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>The constructors of the concrete Duck subclasses assign which behavior they want at creation time.</li>
-							<li>RubberDuck gets NoFly. MallardDuck gets FlyWithWings.</li>
-							<li>And the setFlyBehavior() setter means that assignment can be changed later — while the Duck object is still alive and in use.</li>
+							<li>Constructors of concrete subclasses assign behavior they want at creation.</li>
+							<li>setFlyBehavior() means that assignment can be changed later while the Duck object is still in use.</li>
 							<li>That's the runtime flexibility composition gives us that inheritance never could.</li>
+							<li>Note that the concrete class FlyWithWings() is instantiated in the MallardDuck constructor.</li>
+							<li>Doesn't that violate "program to abstractions"?</li>
+							<li>It does, a little. We've pushed the concrete coupling out to the constructor.</li>
+							<li>Later in the book, the Factory pattern shows how to solve this aspect properly.</li>
+							<li>For now, understand the tradeoff: Concrete instantiation confined to one place is far better than scattered through every method that needs a behavior.</li>
 						</ul>
 					</aside>
 					<h3>Putting It All Together</h3>
@@ -410,11 +384,10 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>fly() is now decoupled from Duck. Duck is loosely coupled with its FlyBehaviors.</li>
-							<li>One note from the textbook worth calling out explicitly: Head First names the Context method performFly() rather than fly().</li>
-							<li>That's deliberate; performFly() is Duck's public API; fly() is the Strategy contract on FlyBehavior.</li>
-							<li>Two layers, two names, so you can always tell which object you're looking at.</li>
-							<li>In StreamNet, our Context method and Strategy method will have matching names but different signatures, which serves the same purpose.</li>
+							<li>fly() is now decoupled from Duck.</li>
+							<li>Duck is loosely coupled with its FlyBehaviors.</li>
+							<li>Note that Duck has both flyBehavior and quackBehavior, each encapsulated separately, each swappable independently.</li>
+							<li>Duck can hold multiple independent strategy delegates.</li>
 						</ul>
 					</aside>
 					<h3>Putting It All Together</h3>
@@ -432,13 +405,11 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>George is a MallardDuck. His myWayToFly field holds a FlyWithWings object. He flies normally.</li>
+							<li>George is a MallardDuck. He flies normally.</li>
 						</ul>
 					</aside>
 					<h3>George!</h3>
-					<ul>
-						<li class="fragment">Meet George, a <code>MallardDuck</code> who lives at the duck pond.</li>
-					</ul>
+					<p class="fragment">Meet George, a <code>MallardDuck</code> who lives at the duck pond.</p>
 					<pre class="java fragment">
 						<code data-trim data-id="code" data-line-numbers>
 							Duck george = new MallardDuck();
@@ -450,24 +421,14 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>George gets hurt. In an inheritance-only world, what are your options?</li>
-							<li>Override fly() to do nothing? That's Option 1 — we already know that's bad.</li>
-							<li>Create an InjuredMallardDuck subclass? Now your class hierarchy is modeling a health condition. That's absurd.</li>
-							<li>With Strategy: one line. george.setFlyBehavior(new NoFly()).</li>
-							<li>George is the same Java object. The Duck george references hasn't changed.</li>
-							<li>What changed is the object that myWayToFly points to. The behavior is swapped. That's the payoff.</li>
-							<li>One thing to notice: in MallardDuck's constructor, we write new FlyWithWings(). This is instantiating a concrete class.</li>
-							<li>A sharp student might ask — doesn't that violate "program to abstractions"?</li>
-							<li>It does, a little. We've pushed that concrete coupling out to the constructor, and further out to Main.</li>
-							<li>Head First acknowledges this tension directly: "Good catch — that's exactly what we're doing... for now."</li>
-							<li>Later in the book, the Factory pattern is covered and shows how to solve this aspect properly.</li>
-							<li>For now, understand the tradeoff: concrete instantiation confined to one place is far better than scattered through every method that needs a behavior.</li>
+							<li>With an InjuredMallardDuck subclass, your class hierarchy is modeling a health condition.</li>
+							<li>An injury is temporary, but a class is permanent. When the duck heals, it can't change its type.</li>
 						</ul>
 					</aside>
 					<h3>George!</h3>
 					<ul>
-						<li class="fragment">Then George injures his wing. He can't fly anymore.</li>
-						<li class="fragment">With <em>inheritance</em>, you'd need a new subclass <code>InjuredMallardDuck</code>. Or an empty override. Neither is good.</li>
+						<li class="fragment">George injures his wing and can't fly anymore.</li>
+						<li class="fragment">With <em>inheritance</em>, you'd need an empty override or a new subclass <code>InjuredMallardDuck</code>.</li>
 						<li class="fragment">With <em>Strategy</em>, just swap the delegate.</li>
 						<li class="fragment">George is the <em>same object</em>. His class didn't change. His behavior did.</li>
 					</ul>
@@ -482,19 +443,9 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Three roles: Context, Strategy Interface, Concrete Strategies.</li>
 							<li>The Context HAS-A strategy reference. It delegates behavioral calls to that reference.</li>
-							<li>The Concrete Strategies IMPLEMENT the interface, each providing a different algorithm.</li>
-							<li>The Context IS-A... well, in our case Duck has subclasses, but the key relationship for the pattern is the HAS-A.</li>
-							<li>HFDP's Big Picture diagram shows something worth noting: the same Context can hold multiple independent strategy delegates (see UML diagram a few slides ago).</li>
-							<li>Duck has both flyBehavior and quackBehavior. Two completely independent variation axes, each encapsulated separately, each swappable independently.</li>
-							<li>In StreamNet, your VideoClip will carry one strategy delegate for rendering.</li>
-							<li>You could — in a future sprint — add a second delegate for encoding. Same Context, two HAS-A relationships, two strategy families. The pattern scales.</li>
+							<li>The Concrete Strategies implement the interface, each providing a different algorithm.</li>
 							<li>The right column maps these roles to your assignment.</li>
-							<li>VideoClip is the Context.</li>
-							<li>VideoRenderBehavior is the Strategy interface.</li>
-							<li>SdrRender, HdrRender, and DolbyVisionRender are the Concrete Strategies.</li>
-							<li>That's the work you will do in the assignment.</li>
 						</ul>
 					</aside>
 					<h3>Three Roles</h3>
@@ -518,7 +469,7 @@
 							<tr class="fragment">
 								<td><em>Concrete Strategy</em></td>
 								<td>FlyWithWings, NoFly</td>
-								<td>HdrRender</td>
+								<td>SdrRender, HdrRender, DolbyVisionRender</td>
 							</tr>
 						</tbody>
 					</table>
@@ -533,9 +484,12 @@
 					<h3><i class="fa-solid fa-pencil"></i> Strategy Roles Mapping (15 minutes)</h3>
 					<ul class="dense-slide">
 						<li>Work in pairs. Clone the strategy-active-learning repository.</li>
-						<li>One partner types, one navigates. Switch at 7 minutes.</li>
-						<li>Step 1 (5 min): In the StreamNet project, open VideoClip.java.</li>
-						<li>Read the existing <code>play()</code> method. Create a new file VideoRenderBehavior.java with the following:</li>
+						<li>One partner types, one navigates. Switch at step 3.</li>
+						<li>Step 1 (5 min)
+						<ul>
+							<li>In the StreamNet project, open VideoClip.java. Read the existing <code>play()</code> method.</li>
+							<li>Create a new file VideoRenderBehavior.java:</li>
+						</ul>
 					</ul>
 					<pre class="java">
 						<code data-trim data-id="code" data-line-numbers>
@@ -549,8 +503,9 @@
 				<section class="left">
 					<h3><i class="fa-solid fa-pencil"></i> Strategy Roles Mapping (15 minutes)</h3>
 					<ul class="dense-slide">
-						<li>Step 2 (5 min): Create SdrRender.java implementing VideoRenderBehavior:
+						<li>Step 2 (5 min)
 							<ul>
+								<li>Create SdrRender.java implementing VideoRenderBehavior.</li>
 								<li><code>render()</code> should print: [SDR] Playing: &lt;title&gt; at &lt;resolution&gt;</li>
 							</ul>
 						</li>
@@ -564,12 +519,11 @@
 						</ul>
 					</aside>
 					<h3><i class="fa-solid fa-pencil"></i> Strategy Roles Mapping (15 minutes)</h3>
-					<ul class="dense-slide-extra">
+					<ul class="dense-slide">
 						<li>Step 3 (5 min): In a new file StrategyDemo.java, write a <code>main</code> method that:
 							<ul>
 								<li>Declares a variable of type VideoRenderBehavior (the interface, not a concrete class)</li>
 								<li>Assigns it <code>new SdrRender()</code>, calls <code>render("Inception", "1080p")</code></li>
-								<li>Compiles and runs: <code>javac *.java && java StrategyDemo</code></li>
 							</ul>
 						</li>
 						<li>Be ready to identify: Which role is VideoRenderBehavior? Which role is SdrRender? Which object would be the Context if VideoClip used this?</li>
@@ -579,12 +533,10 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>This recap slide is worth pausing on because it corrects a misconception students often have: that applying a design pattern means writing a lot more code.</li>
-							<li>It doesn't. The actual structural change to the existing Duck class was two lines.</li>
-							<li>The flying implementations had to be written either way; they just moved from scattered override methods into named classes.</li>
-							<li>The investment in the pattern is in the structure, not the line count.</li>
-							<li>What you're buying is the ability to add FlyRocketPowered (or FlyRocketPowered_v2) without opening any existing file.</li>
-							<li>That payoff compounds over the lifetime of a codebase.</li>
+							<li>The change to the existing Duck class was only two lines.</li>
+							<li>The flying implementations just moved from scattered override methods into named classes.</li>
+							<li>Applying a design pattern does not mean writing a lot more code.</li>
+							<li>And the payoff is the ability to add behaviors without changing existing files, which compounds over the life of a codebase.</li>
 						</ul>
 					</aside>
 					<h3>What Did Strategy Actually Do?</h3>
@@ -617,47 +569,6 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>SRP: FlyWithWings does one thing. If the way wings work changes, that's the only file that changes.</li>
-							<li>OCP: adding FlyRocketPowered is adding a file, not modifying Duck.</li>
-							<li>LSP: any FlyBehavior implementation can stand in for any other — they share the contract.</li>
-							<li>ISP: FlyBehavior has exactly one method. No concrete strategy is forced to implement anything irrelevant.</li>
-							<li>DIP: Duck's field is typed to the abstraction, not to FlyWithWings.</li>
-						</ul>
-					</aside>
-					<h3>SOLID Principles: Strategy Satisfies All Five</h3>
-					<table class="dense-slide-extra">
-						<thead>
-							<th scope="col">Principle</th>
-							<th scope="col">How Strategy Satisfies It</th>
-						</thead>
-						<tbody>
-							<tr class="fragment">
-								<td>(S)ingle Responsibility</td>
-								<td>Each Concrete Strategy has one job: <em>Implement one algorithm</em>.</td>
-							</tr>
-							<tr class="fragment">
-								<td>(O)pen/Closed</td>
-								<td>New strategies = new files, <em>zero changes to Context or existing strategies</em>.</td>
-							</tr>
-							<tr class="fragment">
-								<td>(L)iskov Substitution</td>
-								<td>Any Concrete Strategy <em>can replace any other</em>, same interface contract.</td>
-							</tr>
-							<tr class="fragment">
-								<td>(I)nterface Segregation</td>
-								<td>Strategy interfaces are <em>narrow</em> (1–2 methods), no forced dependencies.</td>
-							</tr>
-							<tr class="fragment">
-								<td>(D)ependency Inversion</td>
-								<td>Context <em>depends on the abstraction</em> (<code>FlyBehavior</code>), not any concrete class.</td>
-							</tr>
-						</tbody>
-					</table>
-				</section>
-
-				<section class="left">
-					<aside class="notes">
-						<ul>
 							<li>But, design patterns can be over-applied.</li>
 						</ul>
 					</aside>
@@ -672,18 +583,6 @@
 				</section>
 
 				<section class="left">
-					<aside class="notes">
-						<ul>
-							<li>If your codebase has one sorting algorithm and you have no reason to believe you'll need a second, adding a SortBehavior interface is speculative complexity.</li>
-							<li>YAGNI — You Aren't Gonna Need It — is a real principle that pushes back against premature abstraction.</li>
-							<li>When the pattern fit feels like you're twisting your domain to fit the pattern's shape, that's a signal worth heeding.</li>
-							<li>Sometimes it means the pattern is wrong for this situation.</li>
-							<li>Sometimes it means there's a missing abstraction (like a base class with a delegate method) that would make the fit clean.</li>
-							<li>Always ask yourself: is my use of this pattern clarifying the design or complicating it?</li>
-							<li>If a thoughtful developer reading your code would be confused, you may be over-engineering.</li>
-							<li>If finish lecture on time, let students begin work on Strategy assignment in Canvas course.</li>
-						</ul>
-					</aside>
 					<h3>...and When It Isn't</h3>
 					<p class="fragment">Be cautious when:</p>
 					<ul>
