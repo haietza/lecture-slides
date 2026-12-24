@@ -33,7 +33,8 @@
 					<aside class="notes">
 						<ul>
 							<li>Raise your hand if you've ever seen a NullPointerException.</li>
-							<li>It happens frequently: Some reference that was supposed to point to a real object is instead pointing at nothing, and the first line of code that tries to use it blows up.</li>
+							<li>It happens frequently. A reference that was supposed to point to an object instead points at nothing.</li>
+							<li>The first line of code that tries to use it errors.</li>
 						</ul>
 					</aside>
 					<h3>Null Pointer Exception</h3>
@@ -54,11 +55,8 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>The obvious fix is the null guard; check before you call.</li>
-							<li>And it works, but the problem is scale.</li>
-							<li>It only takes one developer forgetting one guard, one time, to bring the crash back.</li>
-							<li>We're solving a correctness problem with something that depends on everyone remembering, forever.</li>
-							<li>That should feel fragile; the same instinct that got us to Strategy and Singleton: if a design depends on every caller doing the right thing by memory, the design is asking to fail.</li>
+							<li>This solution should feel fragile.</li>
+							<li>A design depending on every caller doing the right thing by memory is asking to fail.</li>
 						</ul>
 					</aside>
 					<h3>The Standard Fix</h3>
@@ -114,14 +112,14 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>It can be built on an abstract class or an interface.</li>
-							<li>The Null Object implementation overrides the methods in "safe" and "nullish" ways.</li>
-							<li>The key idea is always the same: The client only ever talks to the abstract type, so it can never tell (and never needs to tell) whether it's holding the real implementation or the null one.</li>
-							<li>All client code using Blah will need to be examined. Where it is using null references, it now needs to use the Blah Null Object.</li>
+							<li>Can be built on an abstract class or an interface.</li>
+							<li>Null Object implementation overrides methods in "safe" and "nullish" ways.</li>
+							<li>Client only ever talks to the abstract type, it never needs to tell if it's the real object or the null one.</li>
+							<li>Client code needs to change any null references to the Null Object.</li>
 						</ul>
 					</aside>
 					<h3>The Structure</h3>
-					<pre class="java fragment">
+					<pre class="java">
 						<code data-trim data-id="code" class="dense-code" data-line-numbers>
 							public interface Blah {
 								void operation();
@@ -147,34 +145,33 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Three classic uses, plus a fourth one that should look very familiar: any time you've got a Strategy-style field that might not be set yet — like a VideoRenderBehavior before a VideoClip knows how it should render — a Null Object is a natural default.</li>
+							<li>Three classic uses, plus a fourth one that should look familiar.</li>
+							<li>Strategy: A VideoRenderBehavior before a VideoClip knows how it should render.</li>
 						</ul>
 					</aside>
 					<h3>In Practice</h3>
 					<ul class="dense-slide">
-						<li class="fragment">Placeholders in collections: Loop through an array calling methods on every element, with <em>no "is this slot empty" check</em>.</li>
-						<li class="fragment">Terminators in linked structures: A list or tree's null object <em>safely ends recursion</em> instead of crashing on it.</li>
-						<li class="fragment">Borders in 2-D grids: Image-processing or cellular-automata code that needs "virtual" neighbor cells at the <em>edges of a grid</em>.</li>
-						<li class="fragment">Default strategies: A Strategy field (sound familiar?) that <em>hasn't been assigned a real behavior yet</em> can default to a do-nothing strategy instead of null.</li>
+						<li class="fragment">Collection placeholders: Calling methods on every element in a loop, with <em>no "is this slot empty" check</em>.</li>
+						<li class="fragment">Linked structure terminators: A list or tree's null object <em>safely ends recursion</em> instead of crashing on it.</li>
+						<li class="fragment">2D grid borders: Code that needs "virtual" neighbor cells at the <em>edges of a grid</em>.</li>
+						<li class="fragment">Default strategies: A Strategy field that <em>hasn't been assigned a real behavior yet</em> can default to do nothing instead of null.</li>
 					</ul>
 				</section>
 
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Null Object is elegant when the 'do nothing' behavior is obvious and safe.</li>
-							<li>It gets shaky when there's no honest neutral value.</li>
-							<li>area() returns a value, not a void</li>
-							<li>Java forces us to commit to some double, so unlike NullBlah.operation(), there is no "do nothing" option; we're always choosing a stand-in value, and that choice carries risk the void case doesn't have.</li>
-							<li>0.0 looks safe because it's neutral for addition (sum()), but it's not neutral for comparison (min()/max() logic); so "safe" for a query-returning null object is context-dependent, not guaranteed the way it is for a no-op command.
+							<li>calculateTotal() or getBalance() that returns 0 might look like a real answer</li>
 							<li>Don't force the pattern where a real null check, or a different design entirely, is actually the clearer answer.</li>
 						</ul>
 					</aside>
-					<h3>Honest Caveat</h3>
+					<h3>When Not to Use Null Object</h3>
 					<p class="fragment">Not every method can <em>do nothing</em> safely.</p>
 					<ul>
-						<li class="fragment">A linked list's <code>length()</code> → Null Object returns 0.</li>
-						<li class="fragment">A polygon's <code>area()</code> → What would a "null polygon" honestly return?</li>
+						<li class="fragment">Missing data means <em>something went wrong</em>, null object hides the bug.</li>
+						<li class="fragment">Code needs to <em>act differently</em> when there's no value (e.g. prompt the user).</li>
+						<li class="fragment">No sensible default behavior, callers act on <em>bad data</em>.</li>
+						<li class="fragment">Harder to <em>debug</em> when something quietly does nothing.</li>
 					</ul>
 				</section>
 
