@@ -192,12 +192,15 @@
 						</ul>
 					</aside>
 					<h3><i class="fa-solid fa-pencil"></i> Map the Diner (15 minutes)</h3>
-					<p>Map the diner element to its Command Pattern role.</p>
-					<ul>
-						<li>Diner elements: Customer, Waitress, Order, Short-Order Cook</li>
-						<li>Command Pattern roles: Client, Invoker, Command, Receiver, ConcreteCommand</li>
+					<ul class="dense-slide">
+						<li>In a command directory on the course VM, create a diner-roles.md file.</li>
+						<li>In the file, map the diner element to its Command Pattern role:</li>
+						<ul>
+							<li>Diner elements: Customer, Waitress, Order, Short-Order Cook</li>
+							<li>Command Pattern roles: Client, Invoker, Command, Receiver, ConcreteCommand</li>
+						</ul>
+						<li>Which object does the <code>orderUp()</code> method belong to?</li>
 					</ul>
-					<p>Which object does the <code>orderUp()</code> method belong to?</p>
 				</section>
 
 				<section class="left">
@@ -386,7 +389,7 @@
 					</aside>
 					<h3><i class="fa-solid fa-pencil"></i> Build GarageDoorOpenCommand (15 minutes)</h3>
 					<ul class="dense-slide">
-						<li>Work in pairs.</li>
+						<li>Work in pairs. In a command directory on the course VM, each partner creates a GarageDoorOpenCommand.java file.</li>
 						<li>Build <code>GarageDoorOpenCommand implements Command</code>, wrapping a <code>GarageDoor</code> and calling <code>up()</code> from <code>execute()</code>.</li>
 						<li>Predict the console output of wiring it into a <code>SimpleRemoteControl</code> and pressing the button.</li>
 						<li>If the spec had asked for a <code>GarageDoorStopCommand</code> too, what new files would you need, and what existing files would need zero changes?</li>

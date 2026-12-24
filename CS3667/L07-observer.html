@@ -356,9 +356,10 @@
 					</aside>
 					<h3><i class="fa-solid fa-pencil"></i> Observer in StreamNet (15 minutes)</h3>
 					<ul>
-						<li>Work in pairs to identify where the Observer pattern fits in StreamNet.</li>
+						<li>Work in pairs. In an observer directory on the course VM, each partner creates a streamnet-observer.md file.</li>
+						<li>In the file, identify where the Observer pattern fits in StreamNet.</li>
 						<li>Practice assigning Subject and Observer roles.</li>
-						<li>For each candidate, decide: <em>good fit</em>, <em>weak fit</em>, or <em>not a fit</em>, and be ready to <em>justify</em> it.</li>
+						<li>For each listed candidate, decide: <em>good fit</em>, <em>weak fit</em>, or <em>not a fit</em>, and be ready to <em>justify</em> it.</li>
 					</ul>
 				</section>
 
@@ -537,26 +538,27 @@
 					<ul>
 						<li><code>NowPlaying</code> emerged as the strongest Observer candidate in StreamNet.</li>
 						<li>StreamNet's player tracks the <em>clip currently playing</em>.</li>
-						<li>This <em>state changes</em> every time a user starts a new clip, resumes after a pause, or the system auto-advances to the next item.</li>
+						<li>This state <em>changes</em> every time a user starts a new clip, resumes after a pause, or the system auto-advances to the next item.</li>
 					</ul>
 				</section>
 
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Solution in /Users/michellemelton/development/cs3667/cs3667-materials/observer/active-learning/streamnet-observer-2.md</li>
+							<li>Solution in /Users/michellemelton/development/cs3667/cs3667-materials/observer/active-learning/streamnet-nowplaying.md</li>
 						</ul>
 					</aside>
 					<h3><i class="fa-solid fa-pencil"></i> NowPlaying (15 minutes)</h3>
 					<ul class="dense-slide">
-						<li>Several parts of the platform need to react when the <em>playing clip changes</em>:
+						<li>Several parts need to react when the <em>playing clip changes</em>:
 							<ul>
 								<li><code>ProgressBarDisplay</code> shows the current clip's title and a progress bar; resets when the clip changes.</li>
 								<li><code>UpNextPanel</code> shows the next recommended clip; recomputes when the current clip changes.</li>
 								<li><code>PlaybackAnalyticsTracker</code> logs when each clip starts playing; only active for authenticated users (added/removed at login/logout).</li>
 							</ul>
 						</li>
-						<li>Work in groups of 3-4 to answer the following design questions.</li>
+						<li>Work in groups of 3-4. In an observer directory on the course VM, each person creates a streamnet-nowplaying.md file.
+						<li>In the file, answer the following design questions.</li>
 					</ul>
 				</section>
 

@@ -486,10 +486,10 @@
 						</ul>
 					</aside>
 					<h3><i class="fa-solid fa-pencil"></i> Strategy Roles Mapping (15 minutes)</h3>
-					<ul class="dense-slide">
-						<li>Work in pairs. Clone the strategy-active-learning repository.</li>
-						<li>One partner types, one navigates. Switch at step 3.</li>
-						<li>Step 1 (5 min)
+					<ul class="dense-slide-extra">
+						<li>Clone the strategy-active-learning repository.</li>
+						<li>Work in pairs. One partner types, one navigates. Switch at step 3.</li>
+						<li>Step 1 (5 min): Partner A types, Partner B navigates.
 						<ul>
 							<li>In the StreamNet project, open VideoClip.java. Read the existing <code>play()</code> method.</li>
 							<li>Create a new file VideoRenderBehavior.java:</li>
@@ -507,7 +507,7 @@
 				<section class="left">
 					<h3><i class="fa-solid fa-pencil"></i> Strategy Roles Mapping (15 minutes)</h3>
 					<ul class="dense-slide">
-						<li>Step 2 (5 min)
+						<li>Step 2 (5 min): Partner A types, Partner B navigates.
 							<ul>
 								<li>Create SdrRender.java implementing VideoRenderBehavior.</li>
 								<li><code>render()</code> should print: [SDR] Playing: &lt;title&gt; at &lt;resolution&gt;</li>
@@ -524,12 +524,14 @@
 					</aside>
 					<h3><i class="fa-solid fa-pencil"></i> Strategy Roles Mapping (15 minutes)</h3>
 					<ul class="dense-slide">
-						<li>Step 3 (5 min): In a new file StrategyDemo.java, write a <code>main</code> method that:
+						<li>Step 3 (5 min): Switch. Partner B types, Partner A navigates.</li>
 							<ul>
-								<li>Declares a variable of type VideoRenderBehavior (the interface, not a concrete class)</li>
-								<li>Assigns it <code>new SdrRender()</code>, calls <code>render("Inception", "1080p")</code></li>
+								<li>In a new file StrategyDemo.java, write a <code>main</code> method that:
+								<ul>
+									<li>Declares a variable of type VideoRenderBehavior</li>
+									<li>Assigns it <code>new SdrRender()</code>, calls <code>render("Inception", "1080p")</code></li>
+								</ul>
 							</ul>
-						</li>
 						<li>Be ready to identify: Which role is VideoRenderBehavior? Which role is SdrRender? Which object would be the Context if VideoClip used this?</li>
 					</ul>
 				</section>

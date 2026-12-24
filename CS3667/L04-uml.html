@@ -354,15 +354,23 @@
 					<div id="usecaseextendgeneraldiagram-caption" class="sr-only">A use case diagram showing the Customer on the left with a solid line to the Withdraw Cash use case, which has a dotted include line pointing to the Authenticate use case. The Non Sufficient Funds use case has a dotted extend line pointing to Withdraw Cash use case. A second use case diagram showing the Customer on the left with child actors Adult Customer and Minor Customer. Customer is associated with Transfer Funds use case, which has Transfer to Another Account and Transfer to Another User as child use cases.</div>
 				</section>
 
-				<section class="left dense-slide-extra">
+				<section class="left">
+					<h3><i class="fa-solid fa-pencil"></i> Relationshp Types (10 minutes)</h3>
+					<ul>
+						<li>Work in pairs.</li>
+						<li>In a uml directory on the course VM, each partner creates an atm-scenarios.md file.</li>
+						<li>In the file, name and explain the relationship type (include, extend, generalization) for each of the listed scenarios.</li>
+					</ul>
+				</section>
+
+				<section class="left">
 					<aside class="notes">
 						<ul>
 							<li>Solution in /Users/michellemelton/development/cs3667/cs3667-materials/uml/active-learning/atm-scenarios.md</li>
 						</ul>
 					</aside>
 					<h3><i class="fa-solid fa-pencil"></i> Relationshp Types (10 minutes)</h3>
-					<p>Work in pairs. Name and explain the relationship type (include, extend, generalization):</p>
-					<ol>
+					<ol class="dense-slide-extra">
 						<li>After a customer withdraws cash, if SMS notifications are enabled, the ATM may send a text message confirming the amount withdrawn.</li>
 						<li>When a customer enters an incorrect PIN, if the card has been flagged by the bank's fraud detection service, the ATM may retain the card.</li>
 						<li>An International Withdrawal follows all the steps of a standard Withdraw Cash transaction but additionally performs a live currency conversion before dispensing cash.</li>
@@ -414,9 +422,9 @@
 						</ul>
 					</aside>
 					<h3><i class="fa-solid fa-pencil"></i> Noun Extraction (10 minutes)</h3>
-					<ul>
-						<li>Work in pairs.</li>
-						<li>Extract the <em>nouns</em> from this requirement and classify them as an <em>Entity</em> (Object) or an <em>Attribute</em>.</li>
+					<ul class="dense-slide-extra">
+						<li>Work in pairs. In a uml directory on the course VM, each partner creates a noun-extraction.md file.</li>
+						<li>In the file, extract the <em>nouns</em> from this requirement and classify them as an <em>Entity</em> (Object) or an <em>Attribute</em>.</li>
 					</ul>
 					<blockquote>A customer interacts with the ATM to make a withdrawal from their account. The account checks the current balance and a daily withdrawal limit. The cash is then dispensed and a receipt is printed.</blockquote>
 				</section>
@@ -553,7 +561,8 @@
 					</aside>
 					<h3><i class="fa-solid fa-pencil"></i> BCE Identification (10 minutes)</h3>
 					<ul class="dense-slide-extra">
-						<li>Extract every noun you can from the description (aim for 12).</li>
+						<li>In a uml directory on the course VM, create an atm-bce.md file.</li>
+						<li>In the file, extract every noun you can from the description (aim for 12).</li>
 						<li>For each, classify it as (B)oundary, (C)ontrol, (E)ntity, or (N)ot a class.</li>
 						<li>Identify one Control class that is implied but not explicitly stated.</li>
 					</ul>
