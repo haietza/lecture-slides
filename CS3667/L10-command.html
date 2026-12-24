@@ -30,16 +30,25 @@
 				</section>
 
 				<section class="left">
+					<aside class="notes">
+						<p>You've been hired to design the API for a universal home-automation remote</p>
+					</aside>
 					<h3>Home Automation Remote Control</h3>
-					<blockquote class="fragment">You've been hired to design the API for a universal home-automation remote. It has <em>seven programmable slots</em>, <em>on/off</em> buttons for each, and one global <em>undo</em> button. <em>Vendors</em> will supply the actual devices (lights, hot tubs, garage doors, stereos) and you don't get to control what <em>methods</em> those classes expose.</blockquote>
+					<ul>
+						<li class="fragment">Seven <em>programmable slots</em></li>
+						<li class="fragment"><em>On/off buttons</em> for each</li>
+						<li class="fragment">One global <em>undo button</em></li>
+						<li class="fragment"><em>Vendors</em> supply device classes (lights, garage doors, etc.)</li>
+						<li class="fragment">No control over <em>methods</em> those classes expose</li>
+					</ul>
 				</section>
 
 				<section class="left">
 					<aside class="notes">
 						<ul>
 							<li>These interfaces have almost nothing in common.</li>
-							<li>There's no shared activate()/deactivate() you can lean on.</li>
-							<li>And the spec says more vendor classes are coming later; you don't even get to see all of them now.</li> 
+							<li>No shared activate()/deactivate() you can lean on.</li>
+							<li>More vendor classes are coming later.</li> 
 						</ul>
 					</aside>
 					<h3>Vendor Classes</h3>
@@ -73,41 +82,30 @@
 				</section>
 
 				<section class="left">
-					<aside class="notes">
-						<ul>
-							<li>You've got seven slots, an unknown and growing list of vendor classes, and a due date.</li>
-							<li>The if/else version works. It compiles, it runs, the demo goes fine.</li>
-							<li>The problem shows up six months later when Vendor #8 ships a SecurityControl class with arm()/disarm(), and you have to reopen RemoteControl.java, add a branch, retest the whole method, and hope you didn't break anything while you were in there.</li>
-							<li>The real insight — and this is the one the pattern is built around — is this: the remote doesn't need to know what a button does.</li>
-							<li>It only needs to know that pressing a button triggers something.</li>
-						</ul>
-					</aside>
 					<h3>Why The Naive Attempt Breaks</h3>
 					<ul>
 						<li class="fragment">Every <em>new vendor class</em> means editing this method again.</li>
 						<li class="fragment">The remote's own source code now <em>depends</em> on every vendor class that exists.</li>
-						<li class="fragment"><em>Separation of concerns failure</em>: The remote should know how to interpret a button press; it should not need to know how a hot tub works.</li>
+						<li class="fragment">The remote should know how to <em>interpret a button press</em>, not how a hot tub works.</li>
 					</ul>
 				</section>
 
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>What if every slot just held an object whose entire job was do the one thing it was configured to do, and the remote's only responsibility was calling that object's one method?</li>
-							<li>Then the remote's code never changes again, no matter how many vendors show up.</li>
-							<li>We're going to borrow a mental model from a diner to make it concrete, and then we're going to come back and actually build this remote.</li>
+							<li>What if every slot held an object with one job, and the remote's only responsibility was calling that object's one method?</li>
+							<li>The remote's code never changes again, no matter how many vendors show up.</li>
 						</ul>
 					</aside>
 					<h3>The Command Design Pattern</h3>
-					<blockquote class="fragment">Encapsulates a <em>request as an object</em>, thereby letting you parameterize other objects with <em>different</em> requests, <em>queue</em> or <em>log</em> requests, and support <em>undoable operations</em>.</blockquote>
+					<blockquote class="fragment">Encapsulate a <em>request as an object</em>, letting you parameterize other objects with <em>different</em> requests, <em>queue</em> or <em>log</em> requests, and support <em>undoable</em> operations.</blockquote>
 				</section>
 
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Let's start with a real-world analogy: the Objectville Diner from the textbook.</li>
-							<li>The interaction between a customer, a waitress, and a cook has exactly the same decoupling shape we just described.</li>
-							<li>In our OO mindset, we look for the nouns as objects of classes.</li>
+							<li>Let's start with the analogy from the textbook, the Objectville Diner.</li>
+							<li>The interaction between customer, waitress, and cook has the decoupling shape we just described.</li>
 						</ul>
 					</aside>
 					<h3>Objectville Diner</h3>
@@ -123,13 +121,6 @@
 				</section>
 
 				<section class="left">
-					<aside class="notes">
-						<ul>
-							<li>Step 1: Customer creates Order (createOrder()).</li>
-							<li>Sometimes "dictates" to waitress, who writes it down — but not always. An order sheet with a pencil at the table is not uncommon.</li>
-							<li>Step 2: Customer gives Order object to the waitress (takeOrder()).</li>
-						</ul>
-					</aside>
 					<h3>Objectville Diner</h3>
 					<!-- Clicking this image opens it in a fullscreen overlay -->
 					 <figure>
@@ -145,9 +136,8 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Step 3: Waitress carries the order to the kitchen counter and calls order up; she does this the same way regardless of what's actually on the order (orderUp()).</li>
-							<li>Step 4: Order tells kitchen cook what to do. Cook does the actual order cooking work (makeBurger(), makeShake()).</li>
-							<li>Customer gets the result of the cooking.</li>
+							<li>Waitress calls orderUp() the same way regardless of what's actually on the order.</li>
+							<li>Cook does the actual work from the order (makeBurger() etc.).</li>
 						</ul>
 					</aside>
 					<h3>Objectville Diner</h3>
@@ -165,9 +155,9 @@
 				<section class="left">
 					<h3>The Order Object</h3>
 					<ul>
-						<li class="fragment">The order has exactly <em>one relevant method</em> from the waitress's point of view: <code>orderUp()</code>.</li>
-						<li class="fragment">The order also holds a <em>reference</em> to whoever needs to <em>do the work</em> (the Cook).</li>
-						<li class="fragment">The waitress never needs to know <em>what</em> is being cooked, or <em>how</em>. She only knows every order she's handed supports <code>orderUp()</code>.</li>
+						<li class="fragment">The order has exactly <em>one relevant method</em> from the waitress's point of view, <code>orderUp()</code>.</li>
+						<li class="fragment">The order also holds a <em>reference</em> to whoever needs to <em>do the work</em> (Cook).</li>
+						<li class="fragment">The waitress never needs to know <em>what</em> is being cooked, or <em>how</em>. She only knows every order supports <code>orderUp()</code>.</li>
 					</ul>
 				</section>
 
@@ -187,11 +177,11 @@
 				<section class="left">
 					<h3>Command Pattern Roles</h3>
 					<ul>
-						<li class="fragment">The <em>Client</em> decides what Command to create.</li>
-						<li class="fragment">The <em>Invoker</em> asks for something to happen, without knowing how it happens.</li>
-						<li class="fragment">The <em>Command</em> is a stand-in for the action, that can be handed around and triggered later.</li>
-						<li class="fragment">The <em>Receiver</em> is the one who actually knows how to do the work.</li>
-						<li class="fragment">The <em>ConcreteCommand</em> is the specific kind of Command.</li>
+						<li class="fragment"><em>Client</em> decides what Command to create.</li>
+						<li class="fragment"><em>Invoker</em> asks for something to happen, without knowing how it happens.</li>
+						<li class="fragment"><em>Command</em> is a stand-in for the action, can be handed around and triggered later.</li>
+						<li class="fragment"><em>Receiver</em> actually knows how to do the work.</li>
+						<li class="fragment"><em>ConcreteCommand</em> is the specific kind of Command.</li>
 					</ul>
 				</section>
 
@@ -213,15 +203,14 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Let's get back to the remote control problem.</li>
-							<li>We have vendor objects with methods: on() and off()</li>
-							<li>We encapsulate the livingRoomLight's (Light object) on() method into a livingRoomLightOn (LightOnComand object).</li>
-							<li>We then put that object into the remote's upper left button slot.</li>
-							<li>Later, when the button is pressed, our method is invoked and LIGHT is ON.</li>
-							<li>RemoteControl device is the Invoker (asks for something to happen, doesn't know how it is done).</li>
-							<li>Vendor classes are the Receivers (knows how to do the work).</li>
-							<li>We build Command objects (the actions) to wrap the Receivers.</li>
-							<li>We connect commands to the Invoker. And wait!</li>
+							<li>Vendor objects have methods like on()/off()</li>
+							<li>Light object (like livingRoomLight) on() method is encapsulated in LightOnCommand object (like livingRoomLightOn)</li>
+							<li>LightOnCommand object is put into a slot</li>
+							<li>When button is pressed, method is invoked through LightOnCommand object</li>
+							<li>RemoteControl is Invoker (asks for something to happen, doesn't know how done)</li>
+							<li>Vendor classes are Receivers (know how to do work)</li>
+							<li>Build Command objects (actions) to wrap Receivers</li>
+							<li>Connect commands to Invoker</li>
 						</ul>
 					</aside>
 					<h3>Remote Control</h3>
@@ -239,8 +228,8 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>Let's use exactly the roles from the diner to build it the remote control, starting with one button, one device.</li>
-							<li>execute() is the diner's orderUp(), generalized. Every Command, no matter what it does, exposes exactly this method.</li>
+							<li>Use roles from diner to build remote control, starting with one button</li>
+							<li>execute() is diner's orderUp(). Every Command, no matter what it does, exposes this method.</li>
 						</ul>
 					</aside>
 					<h3>The Command Interface</h3>
@@ -256,9 +245,9 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>This is a specific Order (Command)</li>
-							<li>Line 4: It knows which Receiver (Light) it's bound to (passed in the constructor)</li>
-							<li>Line 9: And it knows what to tell it to do (turn on the light in the light instance variable).</li>
+							<li>LightOnCommand is like a specific Order in the diner</li>
+							<li>4: Knows which Receiver (Light) it's bound to (passed in constructor)</li>
+							<li>9: Knows what to tell it to do (turn on light in light variable)</li>
 						</ul>
 					</aside>
 					<h3>A Concrete Command</h3>
@@ -282,10 +271,12 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>This is the Waitress. There is no Light anywhere in this class. It cannot see the vendor classes at all.</li>
-							<li>Line 2: We have one slot to hold our command, which controls one device.</li>
-							<li>Line 6: We have a method for setting the command the slot is going to control.</li>
-							<li>Line 10: We have a method that is called when the button is pressed; it just takes the current command bound to the slot and calls its execute() method.</li>
+							<li>SimpleRemoteControl is like Waitress</li>
+							<li>No Light anywhere in this class (cannot see the vendor classes at all)</li>
+							<li>2: One slot to hold command, controls one device</li>
+							<li>6: Method for setting the command the slot is going to control</li>
+							<li>10: Method that is called when button is pressed</li>
+							<li>Takes current command bound to slot and calls its execute() method</li>
 						</ul>
 					</aside>
 					<h3>The Invoker</h3>
@@ -311,16 +302,16 @@
 				<section class="left">
 					<aside class="notes">
 						<ul>
-							<li>This is the Customer: The only piece of code that knows about both the Command and the Receiver at once.</li>
-							<li>Line 3: The remote is our Invoker, it will be passed a command object that can be used to make requests.</li>
-							<li>Line 4: We create a light object, which will be the Receiver of the request.</li>
-							<li>Line 5: We create a LightOnCommand and pass the Receiver to it.</li>
-							<li>Line 7: We pass the command to the Invoker in setCommand.</li>
-							<li>Line 8: And then we simulate the button being pressed.</li>
-							<li>If Vendor #8 ships SecurityControl with arm()/disarm(), what has to change?</li>
-							<li>Command — no. SimpleRemoteControl — no.</li>
-							<li>You write one new class, SecurityArmCommand implements Command, and you're done.</li>
-							<li>SimpleRemoteControl depends on the Command abstraction, never on the concrete vendor type; that's the Dependency Inversion Principle.</li>
+							<li>RemoteControlTest is like Customer, only code that knows about both Command and Receiver</li>
+							<li>3: Remote is Invoker, it is passed command object used to make requests</li>
+							<li>4: Light object is Receiver of request</li>
+							<li>5: Recever is passed to LightOnCommand</li>
+							<li>7: Command passed to Invoker</li>
+							<li>8: Simulate button press</li>
+							<li>If SecurityControl is shipped with arm()/disarm(), what has to change?</li>
+							<li>Command — no, SimpleRemoteControl — no</li>
+							<li>Write one new class, SecurityArmCommand implements Command</li>
+							<li>SimpleRemoteControl depends on Command abstraction, never on concrete vendor type</li>
 						</ul>
 					</aside>
 					<h3>Putting It All Together</h3>
@@ -342,7 +333,7 @@
 
 				<section class="left">
 					<aside class="notes">
-						<p>This code is for the GarageDoor object.</p>
+						<p>GarageDoor object code</p>
 					</aside>
 					<h3><i class="fa-solid fa-pencil"></i> Build GarageDoorOpenCommand (15 minutes)</h3>
 					<pre class="java">
@@ -364,7 +355,7 @@
 
 				<section class="left">
 					<aside class="notes">
-						<p>This code is the wiring of GarageDoorOpenCommand into SimpleRemoteControl.</p>
+						<p>Wiring of GarageDoorOpenCommand into SimpleRemoteControl</p>
 					</aside>
 					<h3><i class="fa-solid fa-pencil"></i> Build GarageDoorOpenCommand (15 minutes)</h3>
 					<pre class="java">
@@ -396,7 +387,7 @@
 					<h3><i class="fa-solid fa-pencil"></i> Build GarageDoorOpenCommand (15 minutes)</h3>
 					<ul class="dense-slide">
 						<li>Work in pairs.</li>
-						<li>Implement <code>GarageDoorOpenCommand implements Command</code>, wrapping a <code>GarageDoor</code> and calling <code>up()</code> from <code>execute()</code>.</li>
+						<li>Build <code>GarageDoorOpenCommand implements Command</code>, wrapping a <code>GarageDoor</code> and calling <code>up()</code> from <code>execute()</code>.</li>
 						<li>Predict the console output of wiring it into a <code>SimpleRemoteControl</code> and pressing the button.</li>
 						<li>If the spec had asked for a <code>GarageDoorStopCommand</code> too, what new files would you need, and what existing files would need zero changes?</li>
 					</ul>
@@ -416,10 +407,10 @@
 					<aside class="notes">
 						<ul>
 							<li>Many receivers can undo their action</li>
-							<li>undo() is not automatic — the ConcreteCommand author has to think through the true inverse of what execute() did.</li>
-							<li>For LightOnCommand, that's easy: call off().</li>
-							<li>It's not always this clean; a Cook's undo might be donate it to charity, or eat it himself.</li>
-							<li>Sometimes reversing an action requires real design judgment, not just a mirrored method call.</li>  
+							<li>undo() is not automatic, the ConcreteCommand author has to think through the true inverse of what execute() did</li>
+							<li>For LightOnCommand, it's easy: call off()</li>
+							<li>Not always this clean; Cook's undo might be donate it to charity, or eat it himself</li>
+							<li>Sometimes reversing an action requires real design judgment, not just a mirrored method call</li>  
 						</ul>
 					</aside>
 					<h3>Undo</h3>
@@ -460,9 +451,6 @@
 				</section>
 
 				<section class="left">
-					<aside class="notes">
-						<p>If finish lecture on time, let students begin work on Command assignment in Canvas course.</p>
-					</aside>
 					<h3>Logging Commands</h3>
 					<ul>
 						<li class="fragment">The <em>Invoker</em> keeps a <code>List&lt;Command&gt;</code> of everything executed.</li>
